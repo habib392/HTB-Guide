@@ -121,3 +121,49 @@ WPA wireless communication ke liye mazboot encryption aur authentication deta ha
 ### 4. Deploying EAP-TLS
 
 **EAP-TLS** ek security protocol hai jo wireless communication ko authenticate aur encrypt karne ke liye istemal hota hai. Yeh clients ki pehchan ki tasdeeq karne aur mehfooz connections banane ke liye **digital certificates** aur **PKI** (Public Key Infrastructure) ka istemal karta hai. EAP-TLS laganay se WAP ko bohot mazboot authentication aur encryption milti hai, jo network mein ghair-majaz dakhlay aur data ki chori ko rokti hai.
+
+---
+
+### Q 
+
+yani agar koi network hai jaisy aik router ky sath 3 devices connected hain or aik hacker ya attacker hai woh chahta hai ky yeh devices iss router sy disconnect hoo jayein yani iunko tang krna chahta hai too woh Disassociation attack krta hai, lekin yeh attacker aisa krta kya hai aisa ky WAP jo hai woh network main connected devices ko disassociation frame bhejna shuru kr deta hai?
+
+
+### A
+
+Acha Sawal hai. Yeh bilkul pentesting ke core logic wala sawal hai ke attacker aakhir hawa mein aisa kya bhejta hai ke connected devices disconnect ho jati hain.
+
+Is mein aik chhoti si mis-conception durust kar lein: **Attacker WAP ko majboor nahi karta ke woh disassociation frames bheje — balkay attacker khud WAP ban kar (nakli identity ke sath) un devices ko disassociation frames bhejta hai.**
+
+Is poore khel ke peechay **IEEE 802.11** protocol ki ek purani khami (flaw) hai, jisay is tarah samjhein:
+
+### 1. Management Frames Unencrypted Hotay Hain (Bina Tasdeeq Ke)
+
+WiFi mein 3 tarah ke frames hotay hain: **Data frames** (jo password/encryption se mehfooz hotay hain), **Control frames**, aur **Management frames** (jaise connection banana, disconnect karna, beacon frames waghera).
+
+* Purane aur aam WiFi networks (WPA2 ke aam setup) mein **Management frames encrypt ya authenticate nahi hotay**.
+* Iska matlab yeh hai ke agar kisi device ko hawa se ek **Disassociation Frame** ya **Deauthentication Frame** milta hai, to device yeh check nahi karti ke *"Kya yeh waqai mere asli router ne bheja hai ya kisi attacker ne?"* — woh foran us hukam ko maan kar disconnect ho jati hai.
+
+### 2. Attacker Kya Karta Hai? (MAC Spoofing + Packet Injection)
+
+Jab attacker un 3 devices ko disconnect karna chahta hai, to woh yeh 3 kaam karta hai:
+
+1. **Monitor Mode On Karna:** Attacker apne wireless adapter (jaise Kali Linux mein Alfa card) ko **Monitor Mode** mein daalta hai taake woh hawa mein urtay hue tamam WiFi packets ko sun aur dekh sake (bhale woh us network se connected ho ya na ho).
+2. **Router aur Clients Ke MAC Addresses Dekhna:** Attacker hawa se packets sun kar do cheezein note karta hai:
+* Router (WAP) ka **MAC Address** (jise BSSID kehte hain).
+* Un 3 connected devices ke **MAC Addresses**.
+
+
+3. **Spoofed Frames Bhejna (Nakli Router Banna):** Ab attacker apne tool (jaise `aireplay-ng` ya `mdk4`) se hawa mein nakli **Disassociation / Deauthentication frames** inject karta hai.
+* Attacker un packets ke **Source Address** (bhejne walay ka pata) mein **Router ka MAC address** likh deta hai (isay **MAC Spoofing** kehte hain).
+* Aur **Destination Address** (paane walay ka pata) mein un **3 devices ke MAC addresses** likh deta hai.
+
+
+
+### 3. Devices Par Kya Asar Hota Hai?
+
+Jab un 3 devices ko woh nakli packet milta hai, to unhein lagta hai ke *"Hamare apne router ne hamein network se nikalne (disconnect honay) ka hukam diya hai"*. Is liye woh foran WiFi se disconnect ho jati hain.
+
+Jab tak attacker musalsal yeh nakli packets hawa mein bhejta rehta hai, tab tak woh 3 devices router se dobara connect nahi ho patin — aur isi tarah yeh ek **Denial of Service (DoS)** attack ban jata hai.
+
+*(Note: Is attack se bachne ke liye **WPA3** aur **802.11w (Protected Management Frames - PMF)** banaya gaya hai, jo management frames par bhi digital signature lagata hai taake koi attacker router ki nakli identity istemal karke disconnect ka hukam na bhej sake).*
