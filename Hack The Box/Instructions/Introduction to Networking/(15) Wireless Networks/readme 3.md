@@ -32,10 +32,6 @@ WiFi networks ko default tor par is tarah set kiya jata hai ke woh khaas **authe
 
 ---
 
-Acha Sawal hai. Yeh paragraph WiFi encryption protocols, authentication protocols, aur enterprise network access control (**TACACS+**) ko samjhata hai. Niche iska mukammal aur asaan Roman Urdu tarjuma hai:
-
----
-
 ## Encryption Protocols (Data Ko Mehfooz Banane Ke Protocols)
 
 **WEP** (Wired Equivalent Privacy) aur **WPA** (WiFi Protected Access) aise encryption protocols hain jo WiFi network par bheje janay walay data ko mehfooz banatay hain. WPA mukhtalif encryption algorithms istemal kar sakta hai, jin mein **AES** (Advanced Encryption Standard) bhi shamil hai.
@@ -86,3 +82,42 @@ TACACS+ ek aisa protocol hai jo **routers** aur **switches** jaisay network devi
 Authentication request ko encrypt karne se yeh yaqeeni banaya jata hai ke yeh hassas (sensitive) maloomat kisi ghair-majaz shakhs ko nazar na aaye jo network par is request ko intercept (pakar) sakay. Is se request mein her-pher (tampering) karne ya uski jagah apni koi nuqsan-deh request rakhne ko rokne mein bhi madad milti hai.
 
 Authentication request ko encrypt karne ke liye mukhtalif encryption methods istemal ho saktay hain, jaise **SSL/TLS** ya **IPSec**. Istemaal honay wala khas encryption method TACACS+ server ki configuration aur WAP ki salahiyaton par munhasir hota hai.
+
+---
+
+## Disassociation Attack (Network Se Jabran Disconnect Karne Ka Hamla)
+
+**Disassociation Attack** ek aisa wireless network attack hai jis ka maqsad **WAP** aur us se juray **clients** (mobiles, laptops waghera) ke darmiyan rabtay mein khalal (disruption) dalna hai. Yeh hamla ek ya ek se zyada clients ko **disassociation frames** bhej kar kiya jata hai.
+
+* **Kaam Karne Ka Tareeqa:** Asal mein WAP kisi client ko network se disconnect karne ke liye disassociation frames istemal karta hai. Jab WAP kisi client ko yeh frame bhejta hai, to client network se disconnect ho jata hai aur network dobara istemal karne ke liye usay phir se connect hona parta hai.
+* **Attack Ka Maqsad:** Attacker apni location aur network ki security ke mutabiq yeh attack network ke andar ya bahar se kar sakta hai. Is attack ka maqsad WAP aur clients ke darmiyan rabta tor kar users ko pareshan karna ya kaam mein rukawat dalna hai. Iske ilawa, isay doosre baray attacks (jaise **MITM - Man-in-the-Middle attack**) ki tayyari (precursor) ke tor par bhi istemal kiya jata hai — jab client disconnect hokar dobara connect honay ki koshish karta hai, to us waqt uska handshake capture kiya ja sakta hai ya usay kisi nakli (Evil Twin) network se jora ja sakta hai.
+
+---
+
+## Wireless Hardening (Wireless Network Ko Mazeed Mazboot Aur Mehfooz Banana)
+
+Wireless networks ko bachanay ke kayi tareeqay hain, lekin chand ahem iqdamat aise hain jo network ki security ko bohot zyada barha saktay hain:
+
+* **Disabling broadcasting** (WiFi ka naam chhupana)
+* **WiFi Protected Access (WPA)**
+* **MAC filtering**
+* **Deploying EAP-TLS**
+
+### 1. Disabling Broadcasting (SSID Broadcast Band Karna)
+
+SSID ki broadcasting band karna ek aisa security iqdam hai jis se network ko dhoondna aur us se connect hona mushkil ho jata hai. Jab SSID broadcast ho raha hota hai, to woh **beacon frames** mein shamil hota hai jo WAP musalsal hawa mein bhejta rehta hai taake network ki maujoodgi ka ailan ho sake. Jab aap broadcasting band kar detay hain, to WAP beacon frames nahi bhejta aur network un devices ko nazar nahi aata jo pehle se connect nahi hain.
+
+### 2. WPA (WiFi Protected Access)
+
+WPA wireless communication ke liye mazboot encryption aur authentication deta hai, jo ghair-majaz rasai aur hassas data ki chori (interception) se bachata hai. WPA ke do bunyadi versions hain:
+
+1. **WPA-Personal:** Yeh gharon aur chhotay karobari networks ke liye banaya gaya hai (jis mein sab aik hi password istemal kartay hain).
+2. **WPA-Enterprise:** Yeh baray idaron aur companies ke liye banaya gaya hai aur clients ki pehchan (identity) ki tasdeeq karne ke liye ek markazi (centralized) authentication server (jaise **RADIUS** ya **TACACS+**) istemal karta hai.
+
+### 3. MAC Filtering
+
+**MAC filtering** ek aisa security tareeqa hai jo WAP ko is qabil banata hai ke woh kisi device ke **MAC address** ki bunyad par uska connection qabool ya radd (reject) kare. Agar WAP ko is tarah configure kiya jaye ke woh sirf manzoor-shuda (approved) MAC addresses wali devices ko hi accept kare, to ghair-majaz devices ko network se connect honay se roka ja sakta hai. *(Note: Pentesting mein attackers MAC spoofing ke zariye isay bypass bhi kar letay hain).*
+
+### 4. Deploying EAP-TLS
+
+**EAP-TLS** ek security protocol hai jo wireless communication ko authenticate aur encrypt karne ke liye istemal hota hai. Yeh clients ki pehchan ki tasdeeq karne aur mehfooz connections banane ke liye **digital certificates** aur **PKI** (Public Key Infrastructure) ka istemal karta hai. EAP-TLS laganay se WAP ko bohot mazboot authentication aur encryption milti hai, jo network mein ghair-majaz dakhlay aur data ki chori ko rokti hai.
