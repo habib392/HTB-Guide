@@ -79,6 +79,15 @@ Wireless network mein, jab koi **WAP** kisi **TACACS+** (Terminal Access Control
 
 TACACS+ ek aisa protocol hai jo **routers** aur **switches** jaisay network devices tak pohanchnay walay users ko authenticate (pehchan) aur authorize (ijazat) karne ke liye istemal hota hai. Jab WAP TACACS+ server ko authentication request bhejta hai, to is request mein aam tor par user ki credentials (username/password waghera) aur session ki doosri maloomat shamil hoti hain.
 
+### 1. TACACS Ka Asal Kaam Kya Hai?
+ * **TACACS** (*Terminal Access Controller Access-Control System*) ka main maqsad **network devices (jaise routers aur switches) par login aur admin access ko control karna** hai:
+   1. **Authentication (Kaun aa raha hai?):** Jab koi network engineer/admin router par login karta hai to uska username/password check karna.
+   2. **Authorization (Kya kar sakta hai?):** Us admin ko kaun-kaun si commands chalane ki ijazat hai, yeh tay karna.
+   3. **Accounting (Kya kiya?):** Kis ne kab login kiya aur kaun si commands chalayin, iska log/record rakhna.
+### 2. Data Encryption Ka Scene Kya Hai?
+ * Router ke zariye jo **aam traffic/data** guzarta hai, wo encrypt hai ya nahi—yeh TACACS ka kaam nahi hai (wo kaam HTTPS/TLS, SSH, IPsec, VPN waghera ka hota hai).
+ * Haalbatta, **TACACS+** khud router aur TACACS server ke darmiyan jo **authentication/command messages** bhejta hai, unhein encrypt rakhta hai taake raaste mein koi credentials na pakar le.
+
 Authentication request ko encrypt karne se yeh yaqeeni banaya jata hai ke yeh hassas (sensitive) maloomat kisi ghair-majaz shakhs ko nazar na aaye jo network par is request ko intercept (pakar) sakay. Is se request mein her-pher (tampering) karne ya uski jagah apni koi nuqsan-deh request rakhne ko rokne mein bhi madad milti hai.
 
 Authentication request ko encrypt karne ke liye mukhtalif encryption methods istemal ho saktay hain, jaise **SSL/TLS** ya **IPSec**. Istemaal honay wala khas encryption method TACACS+ server ki configuration aur WAP ki salahiyaton par munhasir hota hai.
