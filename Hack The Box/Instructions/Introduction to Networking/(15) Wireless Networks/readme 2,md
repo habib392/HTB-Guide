@@ -1,0 +1,47 @@
+### Connection Mukammal Hona Aur Hidden SSID
+
+Jab device ko tamam zaroori maloomat mil jati hain, to woh unhein istemal karke apne wireless adapter ko configure (set) karti hai aur **WAP** se connect ho jati hai. Ek baar connection ban jaye, to device WAP aur network ki baqi devices ke sath baat-cheet kar sakti hai. Yeh WAP ke zariye Internet aur doosre online resources bhi istemal kar sakti hai, kyunke WAP wired network ke liye ek **gateway** (darwaza) ke tor par kaam karta hai.
+
+* **Hidden SSID:** WiFi ka naam (**SSID**) broadcasting band karke chhupaya (hide) bhi ja sakta hai. Iska matlab yeh hai ke jo devices aas-paas ke WiFi dhoond rahi hongi, unhein is khaas WAP ka naam nazar nahi aayega.
+* **Security Nukta:** Iske bawajood, jab koi pehle se saved device is hidden network se connect hoti hai, to uske **authentication packet** mein yeh chhupa hua SSID phir bhi mil sakta hai (yani hawa mein packets capture karke hidden WiFi ka naam maloom kiya ja sakta hai).
+
+### WiFi Mein Istemal Honay Walay Doosre Protocols
+
+**IEEE 802.11** protocol ke ilawa, WiFi network mein mukhtalif kaam karne ke liye aur bhi networking protocols aur technologies istemal hoti hain, jaise:
+
+* **DHCP:** Devices ko IP addresses dena.
+* **TCP/IP:** Devices ke darmiyan data traffic ko route karna (sahi rastay par bhejna).
+* **WPA2:** Network ko security faraham karna.
+
+---
+
+### WEP Challenge-Response Handshake
+
+**Challenge-response handshake** ek aisa amal hai jis ke zariye **WEP** (purana WiFi security protocol) istemal karne walay wireless network mein WAP aur client device (jaise laptop/mobile) ke darmiyan ek mehfooz connection banaya jata hai. Is mein device ki pehchan (authentication) karne ke liye WAP aur client ke darmiyan packets ka tabadla hota hai:
+
+| Step | Kaun (Who) | Tafseel (Description) |
+| --- | --- | --- |
+| **1** | **Client** | WAP ko ek **association request packet** bhejta hai, jis mein network istemal karne ki ijazat (access) mangi jati hai. |
+| **2** | **WAP** | Client ko ek **association response packet** ke sath jawab deta hai, jis mein ek **challenge string** (ek random code/text) shamil hoti hai. |
+| **3** | **Client** | Us challenge string aur apni **shared secret key** (WiFi password) ko mila kar ek jawab (response) calculate karta hai aur wapas WAP ko bhej deta hai. |
+| **4** | **WAP** | Apne paas maujood usi shared secret key ke sath us challenge ka mutawaqqa (expected) jawab khud calculate karta hai. Agar dono jawab match kar jayen, to client ko **authentication response packet** bhej kar connect kar leta hai. |
+
+---
+
+### CRC Checksum Aur WEP Ki Sab Se Bari Kamzori (Flaw)
+
+Wireless communication ke dauran kuch packets zaya (lost) ya kharab ho saktay hain, is liye is mein **CRC checksum** shamil kiya gaya hai.
+
+* **CRC (Cyclic Redundancy Check) Kya Hai?** Yeh WEP protocol mein istemal honay wala ek **error-detection mechanism** (ghalti pakarne ka nizam) hai jo wireless communication mein data ko kharab (corrupt) honay se bachata hai.
+* **Kaise Kaam Karta Hai?** Network par bheje janay walay har packet ke data ki bunyad par ek **CRC value** calculate ki jati hai. Iska maqsad data ki **integrity** (asli halat mein hona) ko check karna hai. Jab manzil par pohanch kar doosri device packet receive karti hai, to woh CRC value dobara calculate karti hai aur pehli wali value se milati hai:
+* Agar dono values **match** kar jayen, to iska matlab hai data baghair kisi ghalti ke sahi salamat pohanch gaya hai.
+* Agar values **match na karein**, to iska matlab hai data rastay mein kharab (corrupt) ho gaya hai aur usay dobara bhejne (retransmit) ki zaroorat hai.
+
+
+
+**WEP CRC Ka Security Flaw (Pentesting Concept):**
+CRC mechanism ke design mein ek aisi khami (flaw) hai jo hamein encryption key (password) janay baghair bhi ek single packet ko decrypt karne ki ijazat deti hai. Iski wajah yeh hai ke:
+
+1. CRC value packet ke **encrypted data** ke bajaye **plaintext data** (asli, baghair chhupaye data) ko istemal karke calculate ki jati hai.
+2. WEP mein, yeh CRC value encrypted data ke sath hi packet ke header mein shamil hoti hai.
+3. Jab destination device packet receive karti hai to integrity check karne ke liye CRC dobara calculate karti hai, lekin ek attacker is CRC ki bunyad par packet ke andar maujood **plaintext data** ka andaza laga sakta hai — bhale hi woh data encrypt kiya gaya ho. (Isi flaw ki wajah se WEP ko aasani se hack kiya ja sakta hai aur aaj kal isay khatam karke WPA2/WPA3 istemal kiya jata hai).
