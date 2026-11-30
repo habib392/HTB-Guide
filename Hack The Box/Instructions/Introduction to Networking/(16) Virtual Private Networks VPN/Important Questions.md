@@ -69,8 +69,6 @@ acha yani tum iun cheezon ki baat kr rhy hoo jo hamy direct website pr nhi dekht
 
 ### A
 
-Acha Sawal hai — tum concept ke bilkul qareeb pohnch gaye ho, bas is mein aik choti si **technical correction** hai jo tumhein aik penetration tester ke taur par bilkul clear honi chahiye.
-
 Tumne jo baat kahi: *"Website ki setting (jaise search box remove karna ya code badalna) aam public ko is liye nahi dikhti kyunke woh VPN ke zariye chhupai jati hai"* — **yahan thora sa farq hai.**
 
 Is farq ko do hisson mein samjho:
