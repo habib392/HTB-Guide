@@ -65,3 +65,9 @@ Misal ke taur par, aik administrator darmiyan mein **firewall** laga sakta hai. 
 Yeh tamam protocols IPsec VPN traffic chalane ke liye zaroori hain kyunke yeh public internet par mehfooz baat cheet ke liye encryption aur security dete hain. In protocols ke baghair VPN traffic ko raaste mein intercept karne aur badalne ka khatra rahay ga.
 
 ---
+
+### PPTP (Point-to-Point Tunneling Protocol)
+
+**PPTP** aik network protocol hai jo VPN client aur VPN server ke darmiyan aik mehfooz tunnel bana kar VPNs tayyar karne ki sahoolat deta hai, aur is tunnel ke andar bheje janay walay data ko **encapsulate** (wrap/pack) karta hai. Yeh shuru mein **Point-to-Point Protocol (PPP)** ki aik extension tha, aur bohot se operating systems isay support karte hain.
+
+Taaham, apni maloom **vulnerabilities** (kamzorion) ki wajah se PPTP ko ab mehfooz nahi samjha jata. Yeh **IP** ke zariye **IP**, **IPX**, ya **NetBEUI** jaise protocols ko tunnel kar sakta hai, lekin is ki jagah ab zyada mehfooz VPN protocols—jaise **L2TP/IPsec**, **IPsec/IKEv2**, aur **OpenVPN**—ne le li hai. **2012** se PPTP ka istemal kam hua hai kyunke is ka authentication tareeqa, **MSCHAPv2**, purani **DES** encryption istemal karta hai, jise khas hardware ke zariye aasani se crack kiya ja sakta hai.
