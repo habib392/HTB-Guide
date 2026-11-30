@@ -149,3 +149,9 @@ Tumne TryHackMe ya HackTheBox use kiya hai. Jab tum wahan koi machine hack karne
 
 **Ab samajh aaya?** TryHackMe ki `.ovpn` file wali misal bilkul wahi corporate VPN hai jo us English paragraph mein samjhaya gaya tha!
 
+---
+
+# Imp Glossary
+
+Hum log jo VPN istemal krty hain yani jis purpose ky liye jaisy kisi blocked website ko apni country main kholny ky liye us sy kahin bara kaam iska website or network admin ky liye hai or woh kaam krty kis tarah hain bilkul simple server ya router pr VPN Server Software install kr ky or phir apny laptop main bhi same software install krty hain jis sy iunka jo private network hai woh iunky laptop sy hi manage hona shuru hoo jata hai or VPN ky zariye private network tk rasai mil jati hai
+
