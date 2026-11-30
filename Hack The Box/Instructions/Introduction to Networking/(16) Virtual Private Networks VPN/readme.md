@@ -27,3 +27,41 @@ Is se employees ghar se ya safar ke dauran bhi kisi remote location se network a
 ---
 
 VPN client aur server connection banane aur barqarar rakhne ke liye in ports ka istemal karte hain. **TCP/IP layer** par, VPN connection aam taur par **Encapsulating Security Payload (ESP)** protocol istemal karta hai taake VPN traffic ko encrypt aur authenticate kiya ja sakay. Is se VPN client aur server public internet ke zariye mehfooz tareeqay se data exchange kar sakte hain.
+
+---
+
+### IPsec (Internet Protocol Security)
+
+**IPsec** aik network security protocol hai jo internet communication ke liye **encryption** aur **authentication** (pehchan/tasdeeq) faraham karta hai. Yeh aik taqatwar aur bohot zyada istemal honay wala protocol hai jo har **IP packet** ke data payload ko encrypt karta hai aur aik **Authentication Header (AH)** shamil karta hai, jis se yeh verify kiya jata hai ke packet ki integrity barqarar hai aur us ke sath koi chher chhar nahi hui.
+
+IPsec encryption aur authentication ke liye do protocols ka istemal karta hai:
+
+1. **Authentication Header (AH):** Yeh protocol IP packets ko **integrity** aur **authenticity** deta hai, lekin **encryption nahi karta**. Yeh har IP packet mein aik authentication header shamil karta hai jis mein aik **cryptographic checksum** hota hai — is se pata chalta hai ke packet raaste mein badla toh nahi gaya.
+2. **Encapsulating Security Payload (ESP):** Yeh protocol IP packets ko **encryption** aur **optional authentication** (zaroorat ke mutabiq) deta hai. Yeh har IP packet ke data payload ko encrypt karta hai aur zaroorat parne par AH ki tarah authentication bhi add kar sakta hai.
+
+---
+
+### IPsec Ke Do Modes
+
+| Mode | Description (Roman Urdu Mein) |
+| --- | --- |
+| **Transport Mode** | Is mode mein IPsec har IP packet ke data payload ko encrypt aur authenticate karta hai, lekin **IP header ko encrypt nahi karta**. Yeh aam taur par do hosts ke darmiyan end-to-end communication ko mehfooz karne ke liye istemal hota hai. |
+| **Tunnel Mode** | Is mode mein IPsec **pooray IP packet ko** (shamil **IP header** ke) encrypt aur authenticate karta hai. Yeh aam taur par do networks ke darmiyan **VPN tunnel** banane ke liye istemal hota hai. |
+
+---
+
+### Firewall Aur Zaroori Protocols
+
+Misal ke taur par, aik administrator darmiyan mein **firewall** laga sakta hai. Agar firewall ke bahar mojood kisi **VPN client** se andar mojood **VPN server** tak IPsec VPN traffic guzarni ho, toh firewall mein neeche diye gaye protocols ko allow karna paray ga:
+
+| Protocol | Port / Number | Description (Roman Urdu Mein) |
+| --- | --- | --- |
+| **Internet Protocol (IP)** | IP protocol numbers **50–51** (ESP, AH) | Yeh buniyadi protocol hai jo poori internet communication ki buniyad banata hai aur VPN client aur server ke darmiyan packets route karta hai. IPsec mein protocol **50 (ESP)** aur **51 (AH)** VPN se mutaliq headers ko pehchante hain. |
+| **Internet Key Exchange (IKE)** | **UDP/500** | IKE aik protocol hai jo VPN client aur VPN server ke darmiyan mehfooz communication banata aur barqarar rakhta hai. Yeh **Diffie-Hellman** key exchange algorithm par mabni hota hai aur shared secret keys tayyar karta hai jin se VPN traffic encrypt aur decrypt hoti hai. |
+| **Encapsulating Security Payload (ESP)** | IP protocol **50** (**NAT-T: UDP/4500**) | ESP IP datagrams ko encryption aur authentication deta hai. Yeh IKE ke zariye bani keys istemal kar ke VPN traffic ko encrypt karta hai — ya toh seedha IP protocol 50 ke taur par, ya phir **NAT traversal** hone par **UDP/4500** ke andar wrap kar ke. |
+
+---
+
+Yeh tamam protocols IPsec VPN traffic chalane ke liye zaroori hain kyunke yeh public internet par mehfooz baat cheet ke liye encryption aur security dete hain. In protocols ke baghair VPN traffic ko raaste mein intercept karne aur badalne ka khatra rahay ga.
+
+---
