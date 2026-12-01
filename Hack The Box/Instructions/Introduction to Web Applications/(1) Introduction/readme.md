@@ -81,3 +81,68 @@ Programming mein **library** ka matlab hota hai **pehle se banay-banaye code ka 
 
 ---
 
+### Web Application Distribution
+
+Duniya bhar mein organizations do tarah ki web applications istemal karti hain:
+
+* **Open-Source Web Applications:**
+In ka source code khula/available hota hai aur koi bhi organization apni zaroorat ke mutabiq isay customize kar sakti hai. Aam misalon mein **WordPress**, **OpenCart**, aur **Joomla** shamil hain.
+*(Pentester ke liye is ka aik faida yeh hota hai ke aksar in ka code aur purani known vulnerabilities/plugins publicly samajhne ya check karne ko mil jati hain, lekin custom code aur plugins mein bhi flaws hotay hain.)*
+* **Closed-Source / Proprietary Web Applications:**
+Inhein aam taur par koi khas company banati hai aur phir doosri organizations ko bechti hai ya **subscription model** par deti hai. Aam misalon mein **Wix**, **Shopify**, aur **DotNetNuke** shamil hain.
+
+---
+
+### 1. Open Source Kya Hai?
+
+**Open source** ka matlab hai ke software ka **source code (asli code)** aam taur par khula/public hota hai. Koi bhi us code ko dekh sakta hai, samajh sakta hai, us mein behtari ya changes kar sakta hai, aur apne hisab se istemal kar sakta hai (us ke license ke rules ke mutabiq).
+
+* **Real-Life Examples:**
+* **Linux (jaise Kali Linux / Ubuntu):** Is ka kernel/code open source hai. Isi wajah se duniya bhar ke developers aur security researchers isay apni zaroorat ke mutabiq dhal saktay hain.
+* **WordPress:** Bohat saari websites WordPress par banti hain, aur is ka core code open hai — koi bhi theme ya plugin bana kar apni site customize kar sakta hai.
+* **VLC Media Player / Python / Nmap:** Yeh bhi open-source duniya ki mashhoor misalein hain.
+
+
+* **Pentester Ke Lihaz Se Faida:**
+Agar koi website kisi open-source software ya plugin par chal rahi ho, toh tum code inspect kar ke ya known vulnerabilities/CVE history dekh kar samajh saktay ho ke kahan ghalti ho sakti hai — halanke custom modifications mein bhi bugs mil saktay hain.
+
+---
+
+### 2. Closed Source (Proprietary) Kya Hai?
+
+**Closed source** ka matlab hai ke software ka **asli source code company apne pas band/secret rakhti hai**. Users ko sirf compiled/ready-to-use software, dashboard, ya service milti hai — andar ka code nahi dikhaya jata. Aam taur par is ka control, updates, aur licensing/subscription company ke haath mein hoti hai.
+
+* **Real-Life Examples:**
+* **Windows OS / Adobe Photoshop:** In ka andaruni source code public nahi hai; company khud build aur update karti hai.
+* **Wix / Shopify:** Jaise module mein bhi zikr aaya hai — yeh hosted/proprietary platforms hain jahan tum apni site ya store banatay ho, lekin in ka poora backend engine company ke pas band hota hai.
+* **Burp Suite Professional / GTA V:** Yeh bhi closed-source commercial products ki misalein hain.
+
+
+* **Pentester Ke Lihaz Se Farq:**
+Yahan tumhare pas andar ka source code khula nahi hota, is liye tum **black-box testing** ke style mein kaam karte ho — requests bhejte ho, responses dekhte ho, behavior analyze karte ho, aur client-side (jaise browser mein aane wali JS) ya input handling mein kamzoriyan dhoondhte ho.
+
+---
+
+### Aik Line Mein Khulasa
+
+* **Open Source** = andar ka code khula hai, koi bhi dekh/badal sakta hai.
+* **Closed Source** = andar ka code band/secret hai, sirf istemal karne ke liye milta hai.
+
+---
+### Security Risks of Web Applications
+
+Web application attacks aaj kal bohot aam hain aur har choti-bari organization ke liye aik bara challenge hain. Kyunke yeh applications aam taur par har us shakhs ke liye accessible hoti hain jis ke pas internet aur browser ho, is liye in ka **attack surface** bohot bara hota hai. Internet par scanning aur attack karne walay bohot se automated tools mojood hain, jo ghalat haathon mein ja kar bara nuqsan pohancha saktay hain. Jaise jaise web applications zyada complex aur advanced hoti jati hain, un ke design mein critical vulnerabilities aane ka khatra bhi barhta jata hai.
+
+Aik kamyab web application attack se bara maali nuqsan aur karobari kaam ka rukna (**business interruption**) ho sakta hai. Kyunke web applications aise servers par chalti hain jahan doosra sensitive data bhi ho sakta hai, aur aksar **databases** se juri hoti hain jin mein users ya company ka sensitive data hota hai — is liye agar website hack ho jaye toh yeh saara data compromise ho sakta hai. Isi wajah se zaroori hai ke businesses apni web applications ki vulnerabilities check karen, jaldi patch lagayen, aur patch lagane ke baad yeh bhi verify karen ke flaw fix hua ya nahi aur koi naya flaw toh nahi ban gaya.
+
+**Web application penetration testing** seekhna aaj ke waqt mein aik nihayat aham skill hai. Har organization ko jo apni internet-facing ya internal web applications mehfooz rakhna chahti hai, baqaida testing karwani chahiye aur development ke har stage par **secure coding** apnani chahiye. Achi pentesting ke liye humein yeh samajhna zaroori hai ke app kaise kaam karti hai, kaise banti hai, aur technology ke hisab se kis layer ya component mein kya risk ho sakta hai.
+
+Humein har jagah alag alag tarah se bani aur configure hui web applications milengi. Web apps test karne ke sab se mashhoor aur jadeed tareeqon mein se aik **OWASP Web Security Testing Guide** hai.
+
+Aik aam tareeqa yeh hai ke pehle **front-end components** — yani **HTML, CSS, aur JavaScript** (jise **front-end trinity** bhi kehte hain) — ka jaiza liya jaye aur **Sensitive Data Exposure** aur **Cross-Site Scripting (XSS)** jaise flaws dhoonde jayen. Jab front-end achi tarah check ho jaye, toh aam taur par **core functionality** aur **browser aur webserver ke darmiyan interaction** ko dekha jata hai taake webserver ki technologies pehchani jayen aur exploit karne layak kamzoriyan nikali jayen. Poori coverage aur har possible attack scenario dekhne ke liye aam taur par app ko **unauthenticated** (bina login) aur **authenticated** (login ke sath) dono angles se test kiya jata hai.
+
+---
+
+### Pentester Ke Lihaz Se Asli Takeaway
+
+Is poore paragraph ki sab se kaam ki line aakhir wali hai: **Unauthenticated vs. Authenticated testing** aur **Front-end (XSS / data exposure) se Core Functionality & Server interaction (SQLi, auth, logic bugs)** ki taraf barhna.
