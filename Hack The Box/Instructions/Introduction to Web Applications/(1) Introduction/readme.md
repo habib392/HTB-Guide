@@ -11,5 +11,3 @@ Web applications sirf **Google** ya **Microsoft** jaise baray providers tak mehd
 ### Pentester Ke Lihaz Se Choti Si Kaam Ki Baat
 
 Jab bhi kisi web app ko dekho, toh hamesha **do hisson** mein socho: **Client-side** (browser mein HTML/JS — jahan XSS, client logic, hidden inputs/parameters nazar aatay hain) aur **Server-side** (backend code + database — jahan SQLi, auth, access control, business logic bugs hotay hain).
-
-Aage ka kaunsa section aaya hai?
