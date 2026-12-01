@@ -74,5 +74,33 @@ Web applications ko gehrai se samajhna aur mukhtalif application stacks se waqif
 
 Jab bhi kisi form, URL, ya `POST` request mein koi **ID** (`701`) ya **role/permission parameter** (`roleid=3`) dekho, toh hamesha socho: *"Kya main is value ko change kar ke kisi doosre user ka data ya higher access le sakta hoon?"* — yahi **IDOR** aur **Broken Access Control** ki asli soch hai.
 
+---
+
+Pichle module text mein yeh bataya gaya tha ke **Active Directory ke andar se** website ke users nahi nikalte, balkay jab kisi **website (`example.com`) ke andar SQL Injection hoti hai** — aur `example.com` ka authentication/user system **Active Directory** se jura hota hai — tab attacker `example.com` ki **SQL injection** ke zariye wahan store/linked **Active Directory users ke usernames ya emails** nikal sakta hai (jabke passwords AD manage karta hai is liye direct nahi nikalte).
+
+---
+
+### `example.com` Ke Sath Scenario Kaise Banta Hai?
+
+Socho `example.com` aik employee portal, HR directory, ya support app hai jo company ke internal **Active Directory** users ki info/emails use karti hai.
+
+1. **Vulnerable Input Milna (`example.com`):**
+Attacker dekhta hai ke `example.com` par aik search ya profile lookup endpoint hai, jahan user input direct backend database query mein ja raha hai (jaise `[https://example.com/lookup?user=habib](https://example.com/lookup?user=habib)`).
+2. **SQL Injection Se Database / Linked AD User Data Nikalna:**
+Agar `user` parameter sanitize nahi hua, toh attacker SQL injection payload test kar ke database table ya query structure samajhta hai (maslan `UNION` ya error/boolean/time-based techniques se).
+Agar us application ke database ya connected directory records mein employees ke usernames/emails maujood hain — jaise:
+* `habib.khan@example.com`
+* `usman.ali@example.com`
+* `bilal.ahmed@example.com`
+toh attacker wahan se valid usernames/emails ki list collect kar leta hai.
 
 
+3. **Agla Qadam — Password Spraying (`example.com` Ke AD Portals Par):**
+Ab jab attacker ke pas `example.com` ke valid employee usernames/emails aa gaye, toh woh unhein **Active Directory se authenticate hone walay portals** (jaise `vpn.example.com` ya `mail.example.com` / O365) par **password spraying** ke liye use kar sakta hai — yani sab usernames par aik hi common password (jaise `Example@2026`) try karna.
+
+---
+
+### Aik Zaroori Clarification
+
+* **Direct Active Directory se** attacker internet se baith kar aise hi usernames nahi nikal leta jab tak AD exposed ya misconfigured na ho; asli entry point aksar **web app (`example.com`) ki SQL injection** (ya misconfiguration / exposed info) hoti hai jo phir AD ke usernames deti hai.
+* Authorized pentest ya lab mein yeh test **sirf scope aur permission ke andar** hi kiya jata hai.
