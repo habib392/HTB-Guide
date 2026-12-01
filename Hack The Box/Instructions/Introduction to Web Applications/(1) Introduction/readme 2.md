@@ -12,5 +12,40 @@ Humein aksar un web applications par SQL injection vulnerabilities milti hain jo
 
 Yahan aakhir wala paragraph tumhare **Red Teaming** aur **SQLi** goal ke lihaz se behtareen hai: sirf database dump karne tak mat ruko — agar SQLi se **emails/usernames** mil jayen, toh woh aage **VPN / O365 / SSO portals** par password spraying ya phishing/access ke liye bhi kaam aa saktay hain.
 
-Ab is module ka agla kaunsa hissa aaya hai?
+---
+
+### 1. Active Directory (AD) Kya Hai?
+
+**Active Directory** Microsoft ka aik centralized system hai jo baray offices ya companies ke andar **users, computers, passwords, permissions, aur network resources** ko aik hi jagah se control aur manage karta hai.
+
+* **Aam Zindagi Ki Misal:**
+Socho aik company mein 200 employees, 150 laptops, printers, aur internal servers hain. Agar har laptop aur server par alag-alag accounts aur passwords banane paren toh sambhalna mushkil ho jayega. **Active Directory** aik central register/manager ki tarah kaam karta hai — aik employee ka aik username/password hota hai, aur usi se woh apna PC login karta hai, email/portal kholta hai, aur jis folder ya server ki usay ijazat hoti hai wahan ja pata hai.
+* **Red Team / Pentesting Mein Kyun Aham Hai?**
+Companies ke andaruni network aur aksar corporate login portals (VPN, Outlook/O365, internal apps) ka bharosa AD par hota hai. Agar attacker ko valid usernames/emails mil jayen ya AD ke andar access mil jaye, toh woh poori company ke internal network aur data tak pohnchne ki koshish kar sakta hai.
+
+---
+
+### 2. Password Spraying Attack Kya Hai?
+
+**Password spraying** aik aisa tareeqa hai jis mein attacker **bohot saaray usernames/emails** par **sirf aik ya do aam passwords** (jaise `Company@2026`, `Welcome123`, `Pakistan@123`) try karta hai — **aik hi user par hazaron passwords nahi lagata**.
+
+* **Brute Force vs. Password Spraying:**
+* **Brute Force:** Aik user `ali@company.com` par 5,000 passwords try karna. Is mein aksar account **lock** ho jata hai ya security alert baj jata hai.
+* **Password Spraying:** 500 employees (`ali@`, `usman@`, `bilal@`, waghera) par **sirf 1 password** (`Company2026!`) try karna, phir thora waqt ruk kar doosra aam password try karna. Is tarah har account par sirf 1–2 koshishein hoti hain, is liye account lock out ka khatra kam rehta hai.
+
+
+* **SQL Injection Ke Sath Kaise Jurta Hai?**
+Jaise pichle paragraph mein bataya gaya: agar kisi web app mein SQLi mil jaye aur us se employees ke **emails/usernames** nikal aayen, toh attacker un emails ko le kar company ke **VPN** ya **Microsoft O365 / Outlook Web Access** login page par password spraying kar sakta hai. Agar kisi aik employee ne bhi kamzor ya predictable password rakha ho, toh wahan se entry mil sakti hai.
+
+---
+
+### Aik Line Mein Khulasa
+
+* **Active Directory** = Company ke users, logins, aur access ko central tor par sambhalne wala system.
+* **Password Spraying** = Bohat se users par kuch aam passwords aahista-aahista try karna taake account lock na ho.
+
+---
+
+
+
 
