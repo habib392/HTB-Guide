@@ -46,6 +46,33 @@ Jaise pichle paragraph mein bataya gaya: agar kisi web app mein SQLi mil jaye au
 
 ---
 
+### Attack Chaining Aur Real-World Impact
+
+Yeh misal dikhati hai ke aik hi web application vulnerability se kitna nuqsan ho sakta hai — khas kar jab usay **"chain"** kiya jaye, yani aik application se data nikal kar company ke external infrastructure ke doosray hisson par attack karne ke liye istemal kiya jaye. Aik acha aur mukammal infosec professional woh hai jo web applications ko achi tarah samjhta ho aur web apps par attack karne mein utna hi comfortable ho jitna network pentesting aur Active Directory attacks mein. Jis pentester ki web applications mein buniyad mazboot hoti hai, woh aksar doosron se aage nikal jata hai aur aise flaws pakar leta hai jo baqi log nazar-andaaz kar dete hain.
+
+Web application attacks aur un ke asraat ki kuch aur real-world misalein neeche di gayi hain:
+
+| Flaw (Kamzori) | Real-World Scenario (Asli Misal) |
+| --- | --- |
+| **SQL Injection** | Active Directory ke usernames nikal kar VPN ya email portal par password spraying attack karna. |
+| **File Inclusion** | Source code parh kar koi chupa hua page ya directory dhoondhna jo aisi extra functionality khol de jis se remote code execution mil sakay. |
+| **Unrestricted File Upload** | Aisi web app jahan user profile picture upload kar sakay, lekin sirf images ke bajaye koi bhi file type upload karne ki ijazat ho. Malicious code upload kar ke poore web app server ka control liya ja sakta hai. |
+| **Insecure Direct Object Referencing (IDOR)** | Jab broken access control jaisi kamzori ke sath mil jaye, toh kisi doosre user ki files ya functionality tak rasai de sakti hai. Maslan apni profile edit karne ke liye `/user/701/edit-profile` khulta ho — agar `701` badal kar `702` kar dein toh shayad kisi doosre user ki profile edit ho jaye! |
+| **Broken Access Control** | Aisi app jahan naya account banaya ja sakay. Agar registration ka design kamzor ho toh user register karte waqt hi **privilege escalation** kar sakta hai. Maslan POST request mein `username=bjones&password=Welcome1&email=bjones@inlanefreight.local&roleid=3` ja raha ho — agar `roleid` badal kar `0` ya `1` kar diya jaye toh shayad direct **admin user** ban jaye aur app ke bohot se unintended features khul jayen. |
+
+In aam web application attacks aur un ke asraat se aahista-aahista waqfiyat paida karo. Agar abhi koi term ajnabi ya nayi lagay toh pareshan na ho — jaise jaise tum aage barho ge aur step-by-step seekho ge, yeh sab cheezein clear hoti jayengi.
+
+---
+
+### Aakhir Ki Kaam Ki Baat
+
+Web applications ko gehrai se samajhna aur mukhtalif application stacks se waqif hona bohot zaroori hai. Hum in attacks ko apni Academy journey mein, main HTB platform par, aur real-life assessments mein baar baar dekhenge. Chalo aage barhte hain aur web applications ke structure aur function ko seekhte hain taake hum behtar samajh walay attacker banen, apni pehchan banayen, aur woh kamzoriyan pakar saken jo doosre miss kar dete hain.
+
+---
+
+### Pentester Ke Lihaz Se Choti Si Tip
+
+Jab bhi kisi form, URL, ya `POST` request mein koi **ID** (`701`) ya **role/permission parameter** (`roleid=3`) dekho, toh hamesha socho: *"Kya main is value ko change kar ke kisi doosre user ka data ya higher access le sakta hoon?"* — yahi **IDOR** aur **Broken Access Control** ki asli soch hai.
 
 
 
