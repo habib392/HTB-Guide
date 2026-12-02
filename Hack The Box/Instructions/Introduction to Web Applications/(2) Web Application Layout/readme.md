@@ -155,3 +155,6 @@ Agar 3 web servers mein se 1 server band ya hang ho jaye, toh load balancer usay
 ### Pentester Ke Lihaz Se Choti Si Baat
 
 Jab kisi infrastructure mein **load balancer** aur **multiple servers** hon, toh kabhi kabhi requests alag-alag backend nodes par ja sakti hain — is liye session handling, caching, aur consistent testing ka khayal rakhna parhta hai.
+
+---
+
