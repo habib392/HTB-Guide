@@ -14,10 +14,6 @@ Jab bhi kisi web app ko dekho, toh hamesha **do hisson** mein socho: **Client-si
 
 ---
 
-Acha Sawal hai — ab is hisse ka asaan aur mukammal matlab **Roman Urdu** mein neeche diya gaya hai:
-
----
-
 ### Web Applications vs. Websites
 
 Purane waqt mein hum aisi **websites** se interact karte thay jo **static** hoti thin aur **real-time** mein tabdeel nahi ho sakti thin. Is ka matlab hai ke purani/traditional websites khas maloomat dikhane ke liye statically banayi jati thin, aur hamare interact karne se woh maloomat nahi badalti thin. Page ka content badalne ke liye developers ko us page ko **manually edit** karna parta tha. Aise static pages mein functions nahi hotay, is liye real-time changes bhi nahi hotay. Is qisam ki website ko **Web 1.0** bhi kehte hain.
