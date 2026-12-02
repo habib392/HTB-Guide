@@ -26,6 +26,8 @@ Is ke bar-aks, zyada tar websites ab **web applications** ya **Web 2.0** chalati
 
 (Image mein bhi yahi dikhaya gaya hai ke **Website** mein static pages aur sab ke liye aik jaisa view hota hai, jabke **Web App** mein dynamic pages, interactive behavior, login/functionality, aur har user ke liye alag view hota hai.)
 
+Jo simple HTML text main page ya website hoo jis main koi changing na hoo bus sirf text dekhy woh static website hoti hai jabky woh website ya page jis main hum kuch activity jaisy search krna, login krna ya kuch send recieve kr sakein dynamic website hoti hai. Iski aik misal Gmail app hai jis main har user ko apni mails dekhti hain Page ka data database aur backend logic se user ki request/interaction ke mutabiq ban kar aata hai — har user ke liye aik hi static file nahi hoti.
+
 ---
 
 ### Web Applications vs. Native Operating System Applications
