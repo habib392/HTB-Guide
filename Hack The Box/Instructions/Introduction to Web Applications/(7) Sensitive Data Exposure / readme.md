@@ -31,3 +31,21 @@ Pehli nazar mein yeh login form (Username, Password, aur Login button) bilkul aa
 
 ### Pentester / Red Teamer Ke Lihaz Se Kaam Ki Baat
  * Jab bhi kisi target ka login page ya JS/HTML mile, **comments (<!-- ... -->)**, **hidden inputs**, **dev/test notes**, aur **JS bundles** ko laazmi check karo — choti si bhool aksar seedha login ya hidden endpoint ka raasta khol deti hai.
+
+---
+
+
+### 1. Comment Command (<!-- ... -->) Se Kya Hota Hai?
+HTML mein <!-- se shuru aur --> par khatam hone wali cheez aik **HTML comment** hoti hai.
+ * **Browser Mein Kya Hota Hai?** Browser usay screen par **render nahi karta** (yani page ke normal text/layout mein nahi dikhata).
+ * **Source Code Mein Kya Hota Hai?** Woh phir bhi **HTML source code** ke andar mojood rehta hai, is liye jab koi View Page Source (Ctrl + U) ya Burp Suite dekhta hai, toh woh comment usay nazar aa jata hai.
+ * **Developers Isay Kyun Rakhtay Hain?** Aam taur par apni ya doosray developers ki yaad-dahani ke liye (TODO, notes, ya temporary cheezon ke liye).
+### 2. Kya Comment Ki Har Cheez View Source Mein Show Nahi Honi Chahiye Ya Sirf Sensitive Information?
+**Sirf sensitive / internal / zaroori na hone wali cheezon se bachna chahiye — har normal comment ko hide karne ya hatane ki zaroorat nahi hoti.**
+ * **Kyun?** Chonkay front-end HTML/JS client-side par bheja jata hai, browser ko jo code/comments milte hain woh user ke View Page Source mein dikh saktay hain. Is liye **sirf woh comments/code** nahi hone chahiye jo app chalane ke liye zaroori na hon ya jin mein koi **sensitive data** ho.
+ * **Kaunsi Cheezein Khatarnak Hain?**
+   * Credentials, tokens, API keys, ya hashes
+   * Internal URLs, hidden paths/directories, test/debug notes, ya security/logic hints
+ * **Aam / Be-zarar Cheezein:** Agar kisi normal layout ya static section ka koi aam sa note hai jis mein koi secret, path, ya sensitive baat nahi, toh woh koi security flaw nahi hai — bas useless ya sensitive comments chorna buri aadat hai.
+### Pentester / Red Teamer Ke Lihaz Se Choti Si Baat
+Jab bhi kisi target ka View Page Source ya JS file kholo, toh <!-- comments ko sirf "code note" samajh kar skip mat karo — un mein chupay **credentials, hidden routes, ya developer reminders** aksar aage barhne ka sabab ban jatay hain.
