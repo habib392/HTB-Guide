@@ -76,3 +76,27 @@ HTML mein <a> (**anchor** tag) aik **clickable link (hyperlink)** banata hai.
 Jab bhi kisi input mein <a> ya <style> inject ho kar page par render ho, toh hamesha yeh check karo:
  1. Kya yeh sirf visual/link manipulation hai (**HTML Injection**), ya javascript: URL / event handlers ke zariye code run ho sakta hai (**XSS**)?
  2. Kya yeh input sirf mere browser mein dikh raha hai ya database/page par save ho kar doosray users ko bhi mil raha hai?
+
+---
+
+### Q
+
+Yani ab yeh hai ky as a pentester mujy sub sy pehly website ko test krny ky liye website main jaa kr haar page jaisy home page, login page, contact us page pr view source kr ky check krna chahie ky kahin koi sensitive data expose too nhi hoo rha jaisy comment waghaira main, iusky baad HTML Injection or JavaScript injection yani (XSS) test krna chahie ky kahin kisi parameter hamari input display too nhi hoo rhi page main iss testing ky baad phir baki vulnerabilities jaisy SQLi or CSRF waghaira check karon ga. Or haan aik or baat kya CSS injection bhi test krni chahie ya phir woh bhot zyada common hai.
+
+### A
+
+### 1. Tumhare Testing Flow Ki Behtar Tartib
+ * **Step 1 — Passive Recon & Source / JS Review (View Source / Proxy):**
+   Home, login, contact us, ya kisi bhi page ka source (Ctrl + U), JS files, aur Burp Suite traffic check karna aik bohot acha pehla qadam hai — is se comments, hidden endpoints, ya exposed credentials jaise "low-hanging fruit" jaldi mil saktay hain. Lekin yaad rakho ke yeh sirf shuruat hai; poori app sirf view-source se cover nahi hoti.
+ * **Step 2 — Crawling / Mapping & Input Discovery:**
+   Sirf 2–3 pages dekhne ke bajaye poori application ke routes, forms, parameters, API endpoints, aur roles map karna zaroori hai taake pata chale input kahan ja raha hai.
+ * **Step 3 — Injection & Client-Side Checks (HTMLi, XSS, SQLi, etc.):**
+   Jahan input render ya process hota hai, wahan HTML Injection / XSS aur back-end/input flaws (jaise SQLi, access control, CSRF, waghera) ko systematic tareeqay se test karna chahiye — aur har vulnerability ko aik-aik kar ke deep test karna ziada clean rehta hai bajaye is ke ke sab kuch aadha-adhoora mix ho jaye.
+### 2. Kya CSS Injection Bhi Test Karni Chahiye Ya Woh Bohot Zyada Common Hai?
+**CSS Injection bohot zyada common nahi hai** — SQLi, XSS, IDOR/Broken Access Control, ya misconfigurations ke muqable mein yeh kam milti hai, lekin **jab situation miley toh check zaroor karni chahiye**.
+ * **Kab Kaam Aati Hai?**
+   Jab user ka input kisi <style> block ya element ke style="..." attribute ke andar direct (baghair sanitization ke) ja raha ho — wahan se kabhi kabhi layout/UI tricks, attribute/selector leaks, ya certain data exfiltration techniques banti hain.
+ * **Practical Approach:**
+   Is par har waqt ziada waqt lagane ki zaroorat nahi; bas jab kisi input ko style context mein reflect hotay dekho, toh aik quick test kar lo ke kya style properties/values inject ho rahi hain ya nahi.
+### Pentester / Red Teamer Ke Lihaz Se Choti Si Baat
+Sab se pehle **recon + view source/JS** se quick wins dekho, phir **inputs aur parameters** pakar kar high-impact aur common issues (**access control, SQLi, XSS, CSRF, file/input flaws**) ko clean aur step-by-step test karo — CSS injection sirf tab dekho jab style context saamne aaye.
