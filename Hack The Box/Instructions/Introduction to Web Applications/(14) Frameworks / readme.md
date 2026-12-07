@@ -75,3 +75,29 @@ Jab kisi API ke zariye koi khas kaam ya data mangwana hota hai, toh us ke liye *
  * **Misal:**
    * Weather app mein kisi shehar ka mausam lane ke liye aik API URL/endpoint hota hai jahan tum city pass kartay ho aur wo JSON mein weather wapas karti hai.
    * Kisi app mein profile data lane ke liye aik endpoint ho sakta hai, aur posts/tweets lane ya bhejne ke liye alag endpoint ho sakta hai.
+
+---
+
+### 1. SOAP (Simple Object Access)
+**SOAP** standard **XML** ke zariye data share karta hai, jahan HTTP request bhi **XML** mein bheji jati hai aur response bhi **XML** mein wapas aata hai. Front-end components is **XML** output ko sahi tareeqay se parse karne ke liye banay jatay hain.
+ * **Kab Kaam Aata Hai:** SOAP structured data (jaise poora class object) ya binary data transfer karne ke liye bohot mufeed hai, aur aksar **serialized objects** ke sath istemal hota hai — jis se front-end aur back-end components ke darmiyan complex data share karna aur parse karna mumkin hota hai. Yeh stateful objects share/change karne ke liye bhi mufeed hai, jo modern web aur mobile applications mein aam ho raha hai.
+ * **Kamzori / Pechdgi:** Beginners ke liye SOAP ka istemal mushkil ho sakta hai, aur choti queries (jaise basic search ya filter) ke liye bhi is mein lambi aur pechida requests likhni par sakti hain — isi jagah **REST** API standard zyada mufeed hota hai.
+### 2. REST (Representational State Transfer)
+**REST** standard URL path ke zariye data share karta hai — jaise search/users/1 — aur aam taur par output **JSON** format mein deta hai (jaise userid: 1).
+ * **URL Path Aur Modularity:** Query parameters ke baraks, REST APIs aksar un pages par focus kartin hain jin mein aik qisam ka input seedha URL path ke zariye pass hota hai, baghair us ka naam ya type bataye. Yeh search, sort, ya filter jaisi queries ke liye aam taur par mufeed hota hai. Isi wajah se REST APIs web application ki functionality ko chotay APIs mein torhti hain aur un choti API requests ko istemal kar ke web application ko zyada advanced actions karne ki sahoolat deti hain, jis se app zyada **modular** aur **scalable** banti hai.
+ * **Response Formats:** REST API requests ke responses aam taur par **JSON** format mein hotay hain aur front-end unhein handle kar ke render karta hai. Is ke ilawa doosray output formats mein XML, x-www-form-urlencoded, ya raw data bhi shamil ho saktay hain.
+**REST Mein Istemal Hone Wale HTTP Methods:**
+ * **GET:** Data retrieve/lane ki request.
+ * **POST:** Data create/banane ki request (non-idempotent).
+ * **PUT:** Maujooda data create ya replace karne ki request (idempotent).
+ * **DELETE:** Data remove/mitane ki request.
+### 3. Screenshot Ke Neeche Diye Gaye Question 1 Ka Jawab
+Sawal poochta hai: *"Use GET request /index.php?id=0 to search for the name of the user with id number 1?"*
+ * Is sawal mein /index.php?id=0 ko SQL query ke andar aise samjho ke jahan id ki value 0 di gayi hai (jaise WHERE id = 0), aur hamein id number 1 wale user ka naam nikalna hai.
+ * Agar id=0 par koi result nahi aata aur query mein OR condition laga kar id=1 diya jaye (jaise 0 or id=1 ya 0 or 1), toh database id=1 wali row utha leta hai.
+ * Is tarah ke standard HTB labs/questions mein 0 or id=1 (ya 0 or 1) ke zariye id=1 ka user data nikalta hai — lekin is question ka exact answer tum apne spawned target system ke actual response/table ke mutabiq verify kar ke submit karna, aur agar target spawn karne ke baad kisi step mein confusion aaye toh zaroor poochhna.
+### Pentester / Red Teamer Ke Lihaz Se Kaam Ki Baat
+ * Jab kisi REST API ya endpoint par GET, POST, PUT, ya DELETE dekho, toh aksar PUT aur DELETE jaisay methods ya ID/object parameters par access control aur authorization checks ko ghor se parakhna zaroori hota hai.
+
+---
+
