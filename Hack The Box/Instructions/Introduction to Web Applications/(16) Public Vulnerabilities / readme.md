@@ -54,3 +54,47 @@ Version pata karne ke liye pehle yeh samjho ke tum **open-source / known softwar
  * **Asal Impact Aur Score:** CVSS se vulnerability ki severity/impact ka standard andaza lagta hai (0 se 10 ke scale par) ke yeh kitni khatarnak ho sakti hai. Lekin yaad rakho: har **custom/naya** bug ka pehle se CVE nahi hota — wahan tum khud dekhte ho ke is bug se data leak, auth bypass, ya server takeover jaisa kya actual nuqsan ho sakta hai, aur phir organization/report ke hisab se us ki severity samjhi jati hai.
 ### Pentester / Red Teamer Ke Lihaz Se Choti Si Baat
 Jab kisi known app ya plugin ka version mile, toh **CVE + public exploit + CVSS** check karo taake pata chale ke pehle se kya khatra ya exploit maujood hai; aur agar naya/custom bug mile toh seedha us ka **practical impact** (kya access ya data mil sakta hai) dekho.
+
+---
+
+### 1. Back-end Server Vulnerabilities
+Web applications ki public vulnerabilities ki tarah, hamein doosray back-end components — jaise **back-end server** ya **webserver** — ki vulnerabilities bhi dekhni chahiye.
+ * **Web Servers Kyun Zyada Critical Hotay Hain?** Back-end components mein sab se khatarnak vulnerabilities aksar **web servers** mein milti hain, kyunke woh **TCP** protocol ke zariye publicly accessible hotay hain. Aik mashhoor misal **shell-shock** hai, jis ne 2014 aur us se pehle release hone wale Apache web servers ko mutasir kiya aur back-end server ka remote control hasil karne ke liye **HTTP** requests ka istemal kiya.
+ * **Back-end Server Ya Database Ki Vulnerabilities:** Jahan tak back-end server ya database ki vulnerabilities ka talluq hai, woh aam taur par back-end server ya back-end network par **local access** hasil karne ke baad istemal hotin hain — jo **external vulnerabilities** ke zariye ya **internal penetration testing** ke dauran mil sakta hai. Yeh aam taur par back-end server par **high privileged access** lene, back-end network ya usi network ke doosray servers par control hasil karne ke liye istemal hotin hain.
+ * **Patch Kyun Zaroori Hai?** Chahe yeh seedha bahar se exploit na ho sakti hon, lekin phir bhi yeh critical hotin hain aur poori web application ko compromise hone se bachane ke liye inhein patch karna zaroori hota hai.
+### 2. Screenshot Ke Neeche Diye Gaye Question 1 Ka Jawab
+Sawal poochta hai: *"What is the CVSS v2.0 score of the public vulnerability CVE-2017-0144?"*
+ * CVE-2017-0144 ka **CVSS v2.0** base score hai:
+9.3
+### Pentester / Red Teamer Ke Lihaz Se Choti Si Baat
+External attack mein web server/app ki **externally reachable** bugs se andar ghusne ka rasta banta hai, aur andar ja kar server/database/network ki **internal/local** bugs se **privilege escalation** aur lateral movement hoti hai.
+
+### Q
+
+Local access, external vulnerabilities, internal penetration testing, Patch ka kya matlab 
+
+
+Or jo cheez mujy samj ayi
+
+External Attack= Without user ky login hue backend pr attack kr dena or access lena
+
+### A
+
+### 1. Local Access Kya Hai?
+**Local Access** ka matlab hai ke attacker ya tester **us machine/server ke andar** (ya us ke andar ke system/environment mein) maujood ho kar kaam kar raha hai — baghair bahar se naye network/web attack ke.
+ * Maslan pehle koi external bug mil gaya aur us ke zariye back-end server ke andar pohanch gaye; ab andar se server ya database ke andar wali bugs uthana **local** level ka kaam kehlata hai.
+### 2. External Vulnerabilities Kya Hotin Hain?
+**External Vulnerabilities** woh kamzoriyan hotin hain jo **bahar se** (jaise internet ya public network/web app ke zariye) nazar aati hain aur un par bahar se attack kiya ja sakta hai.
+ * In ka faida utha kar attacker pehle se server ka access liye baghair andar ghusne ya back-end server par control lene ki koshish karta hai.
+### 3. Internal Penetration Testing Kya Hai?
+**Internal Penetration Testing** woh testing hai jo **andar ke network ya andar ke systems** (ya pehle se internal/local foothold milne ke baad) ki jati hai — jahan yeh dekha jata hai ke koi attacker agar andar pohanch jaye toh server, database, ya andar ke doosray servers/networks tak kaise barh sakta hai ya high-privilege access kaise le sakta hai.
+### 4. Patch Ka Kya Matlab Hai?
+**Patch** ka matlab hai kisi software, web app, plugin, ya server ki **security kamzori (vulnerability) ko fix/theek karne ke liye diya gaya update ya code change**.
+ * Jab kisi vulnerability ko patch kar diya jata hai, toh woh kamzori band ho jati hai aur attacker us se faida nahi utha sakta.
+### 5. Tumhari Samajh: "External Attack"
+Tumhari yeh line:
+> *"External Attack = Without user ky login hue backend pr attack kr dena or access lena"*
+> 
+Is mein **"baghair pehle se server/internal access liye bahar se attack kar ke access lena"** wali baat **bilkul sahi** hai. Sirf aik choti si baat yaad rakho: har external attack mein zaroori nahi ke har waqt "user login" hi zikar ho — kabhi public endpoint/parameter/web server par seedha bahar se exploit hit kar ke back-end access liya jata hai.
+### Pentester / Red Teamer Ke Lihaz Se Choti Si Baat
+Jab kisi target par kaam karo, toh mind mein do marhalay rakho: **bahar se andar aane ka rasta** (external vulnerability) aur **andar ja kar taqat/access barhane ka rasta** (internal/local vulnerabilities aur patching status).
