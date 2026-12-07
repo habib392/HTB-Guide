@@ -83,3 +83,7 @@ HTTP mein 201 status code ka matlab **Created** hota hai (yani request kamyab hu
 Created
 ### Pentester / Red Teamer Ke Lihaz Se Kaam Ki Baat
  * Jab response headers ya behavior se pata chale ke target **Apache**, **NGINX**, ya **IIS** par chal raha hai, toh tumhe OS (Linux vs. Windows Server), default behaviors, configuration/module quirks, aur auth/routing patterns ka aik behtar andaza mil jata hai.
+
+Agle section mein jane se pehle sirf yeh 2 baatein mind mein rakho:
+ 1. Agar kisi endpoint par GET ke bajaye POST bhejne par 405 ke bajaye 200/201 ya naya response aaye, toh wahan attack surface khul sakta hai.
+ 2. Headers aur behavior se agar IIS nazar aaye toh Windows/Active Directory context zehen mein rakho, aur Apache/NGINX dikhay toh Linux/web-app context rakho.
