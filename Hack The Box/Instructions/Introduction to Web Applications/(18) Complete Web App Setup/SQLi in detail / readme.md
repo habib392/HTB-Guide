@@ -55,3 +55,20 @@ Jab lab ka database khud design karo, toh har table aur column ka maqsad soch ka
 Kya yeh ALTER TABLE, UPDATE, aur CREATE TABLE queries phpMyAdmin mein chala kar Browse tab mein naye columns aur notes table confirm ho gaye?
 
 ---
+
+Acha Sawal hai — Habib, pehla hissa bilkul sahi hai ke **hashing one-way hoti hai** aur usay seedha **decode/decrypt nahi kiya ja sakta**, lekin doosra hissa thora sa theek karna zaroori hai: **web server ya backend bhi hash ko wapas real password mein badal kar nahi parh sakta** — balkay backend ka kaam hi kuch aur hota hai!
+### Backend / Server Hash Ko Kaise Handle Karta Hai?
+ 1. **Real Password Kisi Ko Bhi Nahi Pata Hota (Agar Sahi Hash Ho):**
+   Jab user account banata hai, toh backend real password (maslan MyPass123) ko hash kar ke database mein password_hash save kar leta hai, aur real password ko wahan store nahi rakhta. Is se agar database leak bhi ho jaye, toh attacker ke paas real password seedha nahi aata.
+ 2. **Login Ke Waqt Backend Kya Karta Hai? (Compare / Verify, Decode Nahi):**
+   Jab user login karne ke liye dobara MyPass123 likhta hai, toh:
+   * Backend database se purana password_hash nikalta hai.
+   * User ki nayi input (MyPass123) ko usi hashing algorithm se guzar kar **naya hash** banata hai.
+   * Phir **dono hashes ko aapas mein match/compare** karta hai — agar dono hashes match kar jayein, toh login allow ho jata hai; agar match na karein, toh login reject.
+   * Yaani backend hash ko **decode** nahi karta, balkay **hash-to-hash comparison** karta hai.
+### Hashing vs Encryption Mein Chota Sa Farq
+ * **Encryption (AES, RSA, TLS):** Do-tarfa (reversible) hoti hai — sahi **key** ho toh ciphertext se wapas plaintext nikala ja sakta hai.
+ * **Hashing (bcrypt, SHA-256):** One-way hoti hai — is mein koi decryption key nahi hoti ke hash se asli password wapas nikal aaye. Password storage ke liye aam tor par bcrypt / Argon2 jaisi slow, salted hashing use ki jati hai taake brute-force/guessing mushkil ho.
+### Pentester / Red Teamer Ke Lihaz Se Choti Si Baat
+Pentest mein jab tumhe password_hash mile, toh yeh mat sochna ke isay "decrypt" kar loon ga — balkay is ki **format/strength** dekho: weak/unsalted hash ho toh offline cracking/hash comparison se test hoti hai, aur strong bcrypt hash ho toh us ki limit samajh kar aage ke attack paths dekho.
+Ab yeh baat clear hui ke login ke waqt backend real password nikalne ke bajaye **hashes match** kaise karta hai?
