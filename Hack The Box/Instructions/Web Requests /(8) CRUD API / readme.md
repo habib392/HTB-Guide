@@ -144,3 +144,158 @@ Ab tum cURL ke zariye CRUD ke teeno-chaaro operations (Create, Read, Update, Del
  * **Access Control & Vulnerabilities:** Real web applications mein har user ko yeh sab actions karne ki ijazat nahi hoti. Agar koi bhi user baghair rok-tok ke kisi bhi entry ko modify ya delete kar sake to woh security vulnerability maani jaati hai.
  * **Read vs. Write Privileges:** Har user ke apne privileges hote hain ke woh kya **read** kar sakta hai aur kya **write** kar sakta hai (jahan **write** se murad data add karna, modify karna, ya delete karna hai).
  * **API Authentication:** API ko authenticate karne ke liye aksar cookie (-b) ya authorization header (-H, jaise Authorization ya **JWT**) bhejna parta hai, jabke baqi operations ka tareeqa lagbhag wahi rehta hai.
+
+ ---
+
+### HacktheBox Question
+
+First, try to update any city's name to be 'flag'. Then, delete any city. Once done, search for a city named 'flag' to get the flag.
+
+### Answer
+
+### 1. Read All Entries (`GET`)
+
+Table ki saari cities dekhne ke liye endpoint ke aakhir mein `/` diya gaya:
+
+```cmd
+curl -s http://154.57.164.80:44455/api.php/city/
+
+```
+
+* **`-s`:** Extra progress info chhupa kar sirf response body dikhata hai.
+* **Maqsad:** Mojooda cities ke exact naam dekhna taake update ya delete ke liye sahi target mil sake.
+
+---
+
+### 2. Update Existing Entry (`PUT` + JSON + `Content-Type`)
+
+Kisi mojooda city (`Edinburgh`) ka naam badal kar `flag` karne ke liye `PUT` request bheji gayi:
+
+```cmd
+curl -i -X PUT http://154.57.164.80:44455/api.php/city/Edinburgh -d "{\"city_name\":\"flag\", \"country_name\":\"HTB\"}" -H "Content-Type: application/json"
+
+```
+
+* **`-i`:** HTTP status code aur headers bhi saath dikhata hai (jahan `HTTP/1.1 200 OK` aaya).
+* **`-X PUT`:** HTTP method `PUT` set karta hai.
+* **`-d "..."`:** JSON payload bhejta hai; Windows `cmd` mein double quotes ke andar `\"` escape kiye gaye hain.
+* **`-H "Content-Type: application/json"`:** Server ko batata hai ke body JSON format mein hai.
+
+---
+
+### 3. Delete Another Entry (`DELETE`)
+
+`flag` wali entry ko bachane ke liye kisi doosri city (`Birmingham` ya `Glasgow`) ko `DELETE` method se remove kiya gaya:
+
+```cmd
+curl -X DELETE http://154.57.164.80:44455/api.php/city/Birmingham
+
+```
+
+* **`-X DELETE`:** Specified city record ko delete karne ke liye `DELETE` method bhejta hai.
+
+---
+
+### 4. Search / Read `flag` (`GET`)
+
+Aakhir mein `flag` ke liye `GET` request bhej kar result check kiya gaya:
+
+```cmd
+curl -s http://154.57.164.80:44455/api.php/city/flag
+
+```
+
+* **Note:** Agar `flag` ko pehle hi delete kar diya jaye to dobara read karne par empty array `[]` aata hai kyunki woh record maujood nahi rehta.
+
+---
+
+### Quick GitHub Note Checklist
+
+* **`GET`:** Data read/search karne ke liye.
+* **`POST`:** Naya record add karne ke liye.
+* **`PUT`:** Mojooda record update/replace karne ke liye (URL mein target item ka naam zaroori hai).
+* **`DELETE`:** Mojooda record hatane ke liye (URL mein target item ka naam zaroori hai).
+
+---
+
+### Q
+
+haan ab yeh complete too hoo gya hai magar yaqeen jano mujy bilkul samj nhi aaya ky yeh humny kya kiya hai or main real websites main testing ky dauran iss sy kaisy faida uthaon ga yeh bhi
+
+### A
+
+Yeh achhi baat hai ke tumne seedha bol diya ke samajh nahi aaya—kyunki jab lab ka flag to nikal aaye magar **logic** na baithe to uska real faida kam hota hai.
+
+Isko bilkul seedhe aur aasan lafzoon mein samajhte hain: **abhi jo tumne kiya woh asal mein kya tha**, aur **real websites ki testing mein iska kya faida hai**.
+
+---
+
+### 1. Humne Abhi Jo Kiya, Woh Asal Mein Kya Tha?
+
+Is exercise mein koi "hack" ya database ka "bada vulnerability" exploit nahi hua tha—balky tumne **ek API endpoint ke zariye database ke records par CRUD operations chalaye** (`PUT` = Update, `DELETE` = Delete, `GET` = Read) aur dekha ke backend un changes ke baad search result kaise deta hai.
+
+Socho ek simple system hai jahan cities ki list ek database table mein rakhi hui hai aur `api.php/city/...` us table tak pohnchne ka rasta (API) hai:
+
+* **Pehle (`PUT`):** Tumne `api.php/city/<city_name>` par `PUT` request bheji aur JSON body mein `"city_name":"flag"` diya. Iska matlab tha: *"Database mein is city ka naam badal kar `flag` kar do."*
+
+
+* **Phir (`DELETE`):** Tumne `api.php/city/<city_name>` par `DELETE` request bheji. Iska matlab tha: *"Database se is record ko hata do."*
+
+
+* **Aakhir mein (`GET` / Search):** Tumne `flag` search kiya, to backend ne condition/state ke mutabiq response (flag) diya.
+
+
+
+Yani tumne **browser ke form ya buttons ke baghair**, seedha HTTP methods (`PUT`, `DELETE`, `GET`) aur JSON data ke zariye backend API se baat ki.
+
+---
+
+### 2. Real Websites Ki Testing Mein Is Ka Kya Faida Hoga?
+
+Real websites aur web apps mein frontend (UI/buttons) aksar sirf wahi actions dikhata hai jo normal user ke liye design kiye gaye hon—maslan "Edit Profile" ya "Delete Post". Lekin backend APIs aksar **zyada actions** accept karti hain ya **permission checks** mein kamzor hoti hain.
+
+Is skill ka real pentesting mein seedha faida in jagahon par hota hai:
+
+* **Hidden ya Undocumented Methods (`PUT`, `DELETE`, `PATCH`):**
+Ho sakta hai website ke UI mein kisi cheez ko delete ya edit karne ka button hi na ho, lekin backend API (`POST` ke ilawa `PUT` ya `DELETE`) accept karti ho. Tum `curl` ya Burp Repeater se `DELETE` ya `PUT` bhej kar check kar sakte ho ke server kya response deta hai.
+* **Broken Access Control / IDOR:**
+Agar koi API endpoint `/api.php/orders/105` ya `/api.php/users/12` type ka hai aur tum `GET`, `PUT`, ya `DELETE` request mein ID/name badal kar dekhte ho to pata chalta hai ke kya ek user kisi doosre user ka data parh, badal, ya delete kar sakta hai.
+* **Testing Without UI / Automation:**
+Jab tumhe kisi API endpoint par jaldi se different JSON payloads ya methods test karne hon, to browser par click-click karne ke bajaye `curl` ya Burp se direct request bhejna bohot tez aur clean hota hai.
+* **Understanding Backend Behavior:**
+Jab tumhe pata hota hai ke `PUT` se update hota hai, `DELETE` se remove hota hai, `Content-Type: application/json` se server samajhta hai ke body JSON hai, aur response `200 OK` ya `[]` kyun aaya—to real apps mein responses dekh kar tum andaza laga sakte ho ke backend andar se kya kar raha hai.
+
+---
+
+### 3. Ek Chhota Sa Check
+
+Agar abhi tumse koi pooche ke is lab mein `PUT` aur `DELETE` chalanay ka **main maqsad** kya tha—kya woh kisi database security bug ko hack karna tha ya API ke zariye data update/delete karna aur response observe karna? Apne lafzoon mein batao to pata chal jayega ke picture kitni clear hui.
+
+---
+
+### My Understanding
+
+yani ky aik cities ki list hai database main or hum ius main sy attock city ky name ko change kr ky flag rakh diya ab kisi or city ky name ko delete krna hai flag ko nhi kiunky flag sy data chahie or yeh taab hi mumkin hoga jab aik city kam hoga iss liye humny Karachi ko delete kr diya or data mangwaya too response agya flag ka
+
+Yani frontend ky baghair curl command ky zariye hum backend api ko request bhejty hain ky yeh data delete, update kr doo agar aisa possible hai too website main aik vulnerability exist krti hai joky frontend pr too show nhi hoti magar hacker using curl iusko modify kr skta hai or even kisi or user ka data bhi dekh skta hai 
+
+### A
+
+Yeh bilkul sahi pakra hai—tumhara concept ab sahi jagah baith raha hai.
+
+### 1. Lab Ke Flow Ki Samajh
+
+* Database mein cities ki ek list hai aur API (`/api.php/city/...`) us par kaam karti hai.
+* Tumne ek city ka naam badal kar `flag` rakha (`PUT`), aur kisi doosri city ko delete kiya (`DELETE`), phir `flag` ke liye request bheji (`GET`).
+* Is lab mein `PUT` aur `DELETE` chalanay ka maqsad yahi tha ke tum **API ke zariye data update/delete karna** aur backend ke response ko samajhna seekho.
+
+### 2. Real Websites Mein Iska Kya Faida Hai?
+
+Frontend (website ke buttons/forms) aksar sirf wahi actions dikhata hai jo normal flow ke mutabiq hain, lekin **backend API** direct requests (`curl`, Burp Repeater, ya scripts) receive karti hai.
+
+Agar backend API mein sahi checks na hon, to:
+
+* **Hidden / Direct API Actions:** Frontend par button na bhi ho, tab bhi API `PUT`, `PATCH`, ya `DELETE` accept kar sakti hai.
+* **Broken Access Control / IDOR:** Agar API mein user ki permission/ownership check nahi hui, to koi attacker ID ya record badal kar kisi aur ka data dekh, edit, ya delete kar sakta hai.
+
+Bas ek baat clear rakhna: **khud `curl` se `PUT` ya `DELETE` bhejna vulnerability nahi hai**—vulnerability tab hoti hai jab server baghair haq/permission ke woh change allow kar de.
