@@ -61,3 +61,37 @@ Technical aur pentesting ki duniya mein iske do ahem matlab hote hain:
 ### Pentesting Mein Raw Data Kiun Ahem Hai?
  * Kabhi-kabhi UI ya formatted view chhoti-moti cheezein chhupa ya badal deta hai, jabke **raw response** mein asli headers, extra fields, tokens, ya error details saaf nazar aa jaati hain.
  * Isi liye Burp Suite mein **Raw** tab hota hai—taake tum request aur response ko bilkul asli (raw) shakal mein dekh aur edit kar sako.
+
+
+### Q
+
+Ab yeh jq kya hai or iska kya taulaq hai curl command sy
+
+### A
+
+**jq** ek command-line tool hai jo **JSON data** ko parhne, saaf karke format karne, filter karne, aur us mein se khaas hisse nikalne ke liye banta hai. Iska curl ke saath seedha taalluq is tarah hai ke curl server se JSON response laata hai, aur pipe (|) ke zariye jq us raw JSON ko aasan aur readable shakal mein dikhata hai.
+### 1. jq Kya Hai?
+ * Jab koi API (jaise /api.php/city/london) response deti hai, to aksar woh ek hi lambi, chipki hui line mein aata hai:
+   [{"city_name":"London","country_name":"(UK)"}]
+ * **jq** is JSON ko proper indentation, line breaks, aur colors/formatting ke saath print karta hai taake aankhon ko aasani se parhne mein aaye:
+   ```json
+   [
+     {
+       "city_name": "London",
+       "country_name": "(UK)"
+     }
+   ]
+   
+   ```
+ * Is ke ilawa jq se tum specific fields ya items bhi nikal sakte ho (jaise sirf city_name ya pehla element), jo badi JSON responses mein bohot kaam aata hai.
+### 2. Iska curl Command Se Kya Taalluq Hai?
+jq khud network request nahi bhejta—yeh kaam **curl** karta hai. Dono ko ek saath pipe (|) ke zariye jora jata hai:
+```bash
+curl -s http://<SERVER_IP>:<PORT>/api.php/city/london | jq
+
+```
+ * **curl -s ...:** Server ko request bhejta hai, JSON response receive karta hai, aur -s extra progress info chhupa deta hai.
+ * **| (Pipe):** curl ke output ko utha kar jq ke input mein bhej deta hai.
+ * **jq:** Us JSON output ko clean/formatted karke terminal par show karta hai.
+### 3. Kya jq Ke Baghair curl Nahi Chal Sakta?
+Bilkul chal sakta hai. Agar jq na ho ya tum na lagao, to curl phir bhi kaam karega—bas JSON output ek raw/unformatted line mein aayega. jq sirf tumhari aasani aur speed ke liye ek helpful companion tool hai.
