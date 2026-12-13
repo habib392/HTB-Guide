@@ -36,3 +36,34 @@ Pehla usool yaad rakhein, **"Do No Harm"**!
 **Building Trust and Reputation**
 Cybersecurity ke field mein trust bilkul buniyadi hai—is hawale se koi samjhota ya shortcuts nahi ho sakte. Ek professional penetration tester ko apne pooray career ke dauran musalsal sab se aala mumkina akhlaqi miyaar dikhana aur barqarar rakhna chahiye, kyunki yeh usool khalis technical maharat aur salahiyaton ke barabar, balkay aksar un se zyada wazan rakhte hain. Muqarrar-karda akhlaqi guidelines se koi bhi inhiraf (deviation), chahe woh zahiri taur par kitna hi mamooli kyun na lage, aapki professional reputation ko na-qabil-e-talaafi nuqsan pohchane aur ek aise career ko hamesha ke liye khatam karne ki salahiyat rakhta hai jo security testing mein kamyab ho sakta tha.
 Mazboot akhlaqi tareeqay majmooi taur par poori cybersecurity industry ko buland aur mazboot karne ka kaam karte hain. Jab penetration testers khoob wazeh professional standards ki sakhti se pairawi karte hain aur be-lachak integrity dikhate hain, to woh security testing services mein qaim rehne wala aitemad paida karne mein madad dete hain. Yeh barha hua bharosa organizations ko in assessments ki qeemat ko behtar samajhne aur sarahne ki taraf le jata hai, aur aakhirkar mukhtalif sectors ki mazeed companies ko durust security testing programs mein invest karne ke liye raghib karta hai. Aisi positive reinforcement ek aisa achha cycle banati hai jo cybersecurity ecosystem ke tamam stakeholders ko faida pohchata hai.
+
+### Q
+
+Main iss pooray section ko samj gya hon iss main Penetration Testers ko yeh instructions di gyi hain ky wo company pr testing krty waqt kya rules istemal karein, or ikhlaq or sachai yeh Alhamdulilah mera hathiyar hain main kisi ky liye koi bura nhi chahta lekin yaar aik baat sy tension hai ky agar anjany main kuch ghalt hoo gya too phir kya hoga or konsi cheezein hain jo anjany main ghalt hoo skti hain tum woh mujy btao meray iss web security penetration testing career main
+
+
+Isky ilawa yaar yeh paragraph kuch mujy samj nhi aaya i mean kya main hackthebox ky iss scenario sy guzra hon or iss main kya nhi krna hota "Confidentiality, taham, nihayat ahem hai aur tamam Hack The Box training aur labs par bhi laagu hoti hai. Khilaf-warziyon ke sanjeeda nataij ho sakte hain. Misaal ke taur par, non-Tier 0 modules ka content online share ya reuse karna, ya labs ya exams hal karne ke liye guides share karna, Hack The Box ke sath aapke agreement ki khilaf-warzi hai. Aise iqdamat zahir karte hain ke aap par sensitive data ke hawale se bharosa nahi kiya ja sakta, aap agreements ka ehtiram nahi karte, aur pehle usool par bhi amal karne mein nakaam rehte hain. "
+
+
+Or Social Engineering woh technique hai na jis main aik hacker ya pentester company ky employes ko aisy force krta hai ky wo company ka secret data khud hi iusay dy dety hain
+
+### A
+
+Tumhari niyat aur ikhlaq ki baat bohot achi hai, aur aksar shuru mein har kisi ke dimagh mein yeh tension aati hai ke *"agar anjanay mein koi ghalti ho gayi to kya hoga?"* Chalo is ko bilkul seedhi aur practical zuban mein samajhte hain.
+
+### 1. Agar Anjanay Mein Kuch Ghalat Ho Jaye To Kya Hoga — Aur Kya Ghalat Ho Sakta Hai?
+ * **Agar ghalti anjanay mein ho aur tum chhupao nahi, balkay foran client/team ko bata do** to aksar masla handle ho jata hai. Asal nuqsan tab hota hai jab koi ghalti kar ke chhupaye ya scope se bahar ja kar jaan-boojh kar khilaf-warzi kare.
+ * **Web penetration testing mein anjanay mein hone wali aam ghaltiyan:**
+   * **Wrong target / out-of-scope domain ya IP:** Jaldi mein kisi galat subdomain, staging link, ya doosre client ke domain par payload chala dena.
+   * **Heavy / aggressive scanning ya fuzzing:** Baghair sochay bohot tez requests, large wordlists, ya heavy payloads bhejna jis se live site slow ho jaye ya crash kar jaye.
+   * **Data / database par bhari asar daalna:** SQL injection ya file upload test karte waqt kisi table/record ko modify ya delete kar dena, ya sensitive user data apne system par download/store kar lena.
+   * **Burp Suite / proxy mein purana scope ya galat target reh jana:** Jab tum aik target se doosre target par shift ho rahe ho aur pehle wali request ya target par test chal jaye.
+ * **In se bachne ka aasan tareeqa:** Shuru mein sirf **authorized labs, local setups, aur defined scope** par kaam karo; scope ko bar-bar check karo; aur fast/heavy tools ke bajaye samajh kar targeted requests bhejo.
+### 2. Us "Confidentiality" Paragraph Ka Matlab — Kya Tum Is Se Guzre Ho?
+ * **Seedha matlab:** Hack The Box ke kuch free/starter modules (**Tier 0**) ke ilawa baqi modules (**non-Tier 0**), paid/pro labs, ya exams ke sawalon/answers/writeups/guides ko public mein (jaise blog, YouTube, GitHub par open solutions, ya kisi aur ko) share karna ya dobara istemal karna **HTB rules ke khilaf** hai.
+ * **Kya tum is scenario se guzre ho?** Jab tum ne HTB Academy ke modules (jaise *Intro to Academy*, *Introduction to Networking*, *Introduction to Web Applications*, *Web Requests*, aur *Introduction to Penetration Testing*) parhe aur unke sawal/labs kiye, to tum unhi rules ke tehat kaam kar rahe thay.
+ * **Kya nahi karna hota:** Apne notes/learning summary ya general concepts samajhna aur apni zuban mein yaad rakhna alag baat hai, lekin **HTB ke non-Tier 0 module text, lab flags/solutions, ya exam guides ko copy-paste kar ke online leak ya share nahi karna hota**.
+### 3. Kya Social Engineering Mein Employees Ko Force Kar Ke Data Liya Jata Hai?
+ * **Thora sa farq samajh lo:** "Force" ka matlab aksar zabardasti ya dhamki hota hai, jabke **social engineering** mein asal cheez **insani nafsiat (trust, dar, laalach, urgency, ya madad karne ki aadat) ko manipulate karna** hoti hai.
+ * Misaal ke taur par: koi nakli IT support, manager, ya bank/company ka banda ban kar aisi baat ya link/call kare ke employee khud hi password, OTP, login, ya confidential file de de—baghair kisi hacking tool ko torey.
+ * Is mein insani ghalti ya bharose ka faida uthaya jata hai, is liye isay "human element" ki kamzori kaha jata hai.
