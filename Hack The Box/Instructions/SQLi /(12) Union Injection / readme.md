@@ -40,26 +40,23 @@ Hamain yeh error milta hai ke columns match nahi karte: `The used SELECT stateme
 
 To, aao chaar columns try karte hain aur response dekhte hain:
 
-```sql
 cn' UNION select 1,2,3,4-- -
-```[span_29](start_span)[span_29](end_span)
 
-Is baar hamain kamyaabi se results milte hain, jis ka matlab aik baar phir yeh hai ke table mein 4 columns hain[span_30](start_span)[span_30](end_span). Columns ki tadaad maloom karne ke liye hum koi bhi tareeqa istemal kar saktay hain[span_31](start_span)[span_31](end_span). Jab hamain columns ki tadaad pata chal jaye, to hum apna payload bana saktay hain aur agle step par barh saktay hain[span_32](start_span)[span_32](end_span).
+Is baar hamain kamyaabi se results milte hain, jis ka matlab aik baar phir yeh hai ke table mein 4 columns hain. Columns ki tadaad maloom karne ke liye hum koi bhi tareeqa istemal kar saktay hain. Jab hamain columns ki tadaad pata chal jaye, to hum apna payload bana saktay hain aur agle step par barh saktay hain.
 
 ---
 
 ### Location of Injection
 
-Jabke aik query multiple columns return kar sakti hai, web application un mein se sirf kuch hi display kar sakti hai[span_33](start_span)[span_33](end_span). Is liye, agar hum apni query kisi aise column mein inject karein jo page par print nahi hota, to hamain us ka output nahi milega[span_34](start_span)[span_34](end_span). Yahi wajah hai ke hamain yeh maloom karna hota hai ke page par kaun se columns print ho rahe hain, taake tay kar sakein ke injection kahan rakhni hai[span_35](start_span)[span_35](end_span). Pichli misaal mein, jabke injected query ne `1`, `2`, `3`, aur `4` return kiye, humne output data ke taur par page par sirf `2`, `3`, aur `4` wapas display hotay dekhe[span_36](start_span)[span_36](end_span).
+Jabke aik query multiple columns return kar sakti hai, web application un mein se sirf kuch hi display kar sakti hai. Is liye, agar hum apni query kisi aise column mein inject karein jo page par print nahi hota, to hamain us ka output nahi milega. Yahi wajah hai ke hamain yeh maloom karna hota hai ke page par kaun se columns print ho rahe hain, taake tay kar sakein ke injection kahan rakhni hai. Pichli misaal mein, jabke injected query ne `1`, `2`, `3`, aur `4` return kiye, humne output data ke taur par page par sirf `2`, `3`, aur `4` wapas display hotay dekhe.
 
-Yeh bohat aam baat hai ke har column user ko wapas display na ho[span_37](start_span)[span_37](end_span). Misaal ke taur par, `ID` field aksar mukhtalif tables ko aapas mein jorne ke liye istemal hota hai, lekin user ko usay dekhne ki zaroorat nahi hoti[span_38](start_span)[span_38](end_span). Is se hamain pata chalta hai ke columns `2`, `3`, aur `4` print hotay hain to hum un mein se kisi mein bhi apni injection rakh saktay hain[span_39](start_span)[span_39](end_span). Hum apni injection shuru mein (column 1 mein) nahi rakh saktay, warna us ka output print nahi hoga[span_40](start_span)[span_40](end_span).
+Yeh bohat aam baat hai ke har column user ko wapas display na ho. Misaal ke taur par, `ID` field aksar mukhtalif tables ko aapas mein jorne ke liye istemal hota hai, lekin user ko usay dekhne ki zaroorat nahi hoti. Is se hamain pata chalta hai ke columns `2`, `3`, aur `4` print hotay hain to hum un mein se kisi mein bhi apni injection rakh saktay hain. Hum apni injection shuru mein (column 1 mein) nahi rakh saktay, warna us ka output print nahi hoga.
 
-Junk data ke taur par numbers istemal karne ka yeh faida hai ke is se yeh track karna aasan ho jata hai ke kaun se columns print ho rahe hain, taake hum jaan sakein ke apni query kis column mein rakhni hai[span_41](start_span)[span_41](end_span). Yeh dekhne ke liye ke hum numbers ke bajaye database se asal data hasil kar saktay hain, hum `@@version` SQL query ko test ke taur par istemal kar saktay hain aur number `2` ke bajaye doosre column mein rakh saktay hain:
+Junk data ke taur par numbers istemal karne ka yeh faida hai ke is se yeh track karna aasan ho jata hai ke kaun se columns print ho rahe hain, taake hum jaan sakein ke apni query kis column mein rakhni hai. Yeh dekhne ke liye ke hum numbers ke bajaye database se asal data hasil kar saktay hain, hum `@@version` SQL query ko test ke taur par istemal kar saktay hain aur number `2` ke bajaye doosre column mein rakh saktay hain:
 
-```sql
 cn' UNION select 1,@@version,3,4-- -
-```[span_42](start_span)[span_42](end_span)
 
-Jaisa ke hum dekh saktay hain, hamain database version display hota hua mil jata hai[span_43](start_span)[span_43](end_span). Ab hum jaante hain ke Union SQL injection payloads kaise banaye jaate hain taake hamari query ka output page par kamyaabi se print ho[span_44](start_span)[span_44](end_span). Agle section mein, hum database ko enumerate karne aur doosre tables aur databases se data hasil karne ke tareeqay dekhenge[span_45](start_span)[span_45](end_span).
+
+Jaisa ke hum dekh saktay hain, hamain database version display hota hua mil jata hai. Ab hum jaante hain ke Union SQL injection payloads kaise banaye jaate hain taake hamari query ka output page par kamyaabi se print ho. Agle section mein, hum database ko enumerate karne aur doosre tables aur databases se data hasil karne ke tareeqay dekhenge
 
 ```
