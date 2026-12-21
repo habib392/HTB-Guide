@@ -12,6 +12,7 @@ Kyunkay is module mein hum MySQL cover karte hain, aao MySQL databases ko finger
 Jaisa ke humne pichle section ki misaal mein dekha, jab humne @@version try kiya, to hamain yeh mila:
 http://SERVER_IP:PORT/search.php?port_code=cn' UNION select 1,@@version,3,4-- -
 Output 10.3.22-MariaDB-1ubuntu1 ka matlab hai ke hum MySQL jaisay MariaDB DBMS ke saath deal kar rahe hain. Kyunkay hamare paas direct query output hai, hamain baqi payloads test karne ki zaroorat nahi parti, warna hum unhein bhi test karke dekh saktay hain.
+
 ### INFORMATION_SCHEMA Database
 UNION SELECT ke zariye tables se data nikaalne ke liye, hamain apni SELECT queries ko sahi tarah banana hota hai. Is ke liye hamain yeh maloomat chahiye hoti hain:
  * Databases ki list
@@ -20,9 +21,8 @@ UNION SELECT ke zariye tables se data nikaalne ke liye, hamain apni SELECT queri
 Is maloomat ke saath, hum DBMS ke andar kisi bhi database ke kisi bhi table ke kisi bhi column se data dump karne ke liye apna SELECT statement bana saktay hain. Yahin par hum INFORMATION_SCHEMA database ka istemal karte hain.
 INFORMATION_SCHEMA database mein server par mojood databases aur tables ke baray mein metadata hota hai. SQL injection vulnerabilities ko exploit karte waqt yeh database bohat ahem kirdar ada karta hai. Kyunkay yeh aik alag database hai, is liye hum is ke tables ko seedha SELECT statement se call nahi kar saktay. Agar hum SELECT statement mein sirf table ka naam likhein, to wo usi database ke andar tables talash karega.
 Is liye, kisi doosre DB mein mojood table ko refer karne ke liye, hum dot (.) operator istemal kar saktay hain. Misaal ke taur par, my_database naam ke database mein mojood users table ko SELECT karne ke liye hum yeh likh saktay hain:
-```sql
+
 SELECT * FROM my_database.users;
-```[span_34](start_span)[span_34](end_span)
 
 Bilkul isi tarah, hum `INFORMATION_SCHEMA` database mein mojood tables bhi dekh saktay hain[span_35](start_span)[span_35](end_span).
 
