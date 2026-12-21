@@ -34,7 +34,6 @@ Apni enumeration shuru karne ke liye, hamain yeh maloom karna hoga ke DBMS par k
 
 Pehle isay local database par test karke dekhte hain ke query kaise istemal hoti hai:
 
-```sql
 mysql> SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA;
 +--------------------+
 | SCHEMA_NAME        |
@@ -46,25 +45,22 @@ mysql> SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA;
 | dev                |
 +--------------------+
 5 rows in set (0.01 sec)
-```[span_40](start_span)[span_40](end_span)
 
 Hamain `ilfreight` aur `dev` databases nazar aate hain[span_41](start_span)[span_41](end_span).
 
-**Note:** Pehle teen databases default MySQL databases hain aur kisi bhi server par mojood hotay hain, is liye DB enumeration ke dauran hum aam taur par unhein ignore karte hain[span_42](start_span)[span_42](end_span). Kabhi-kabhar choutha `'sys'` DB bhi hota hai[span_43](start_span)[span_43](end_span).
+**Note:** Pehle teen databases default MySQL databases hain aur kisi bhi server par mojood hotay hain, is liye DB enumeration ke dauran hum aam taur par unhein ignore karte hain. Kabhi-kabhar choutha `'sys'` DB bhi hota hai
 
 Ab, yahi kaam `UNION` SQL injection ke zariye is payload se karte hain:
 
-```sql
+
 cn' UNION select 1,schema_name,3,4 from INFORMATION_SCHEMA.SCHEMATA-- -
-```[span_44](start_span)[span_44](end_span)
 
-Ek baar phir, default databases ke ilawa hamain do databases `ilfreight` aur `dev` nazar aate hain[span_45](start_span)[span_45](end_span). Aao maloom karte hain ke web application ports ka data nikaalne ke liye kis database par chal rahi hai[span_46](start_span)[span_46](end_span). Hum current database `SELECT database()` query se maloom kar saktay hain — bilkul usi tarah jaise pichle section mein DBMS version maloom kiya tha[span_47](start_span)[span_47](end_span):
 
-```sql
+Ek baar phir, default databases ke ilawa hamain do databases `ilfreight` aur `dev` nazar aate hain. Aao maloom karte hain ke web application ports ka data nikaalne ke liye kis database par chal rahi hai. Hum current database `SELECT database()` query se maloom kar saktay hain — bilkul usi tarah jaise pichle section mein DBMS version maloom kiya tha.
+
 cn' UNION select 1,database(),2,3-- -
-```[span_48](start_span)[span_48](end_span)
 
-Hamain database ka naam `ilfreight` nazar aata hai[span_49](start_span)[span_49](end_span). Taaham, doosra database `dev` dilchasp lagta hai, is liye us se tables nikaalne ki koshish karte hain[span_50](start_span)[span_50](end_span).
+Hamain database ka naam `ilfreight` nazar aata hai. Taaham, doosra database `dev` dilchasp lagta hai, is liye us se tables nikaalne ki koshish karte hain.
 
 ---
 
@@ -72,15 +68,14 @@ Hamain database ka naam `ilfreight` nazar aata hai[span_49](start_span)[span_49]
 
 `dev` database se data dump karne se pehle, hamain tables ki list leni hogi taake `SELECT` statement se unhein query kar sakein[span_51](start_span)[span_51](end_span). Kisi database ke andar tamam tables maloom karne ke liye, hum `INFORMATION_SCHEMA` database mein `TABLES` table istemal kar saktay hain[span_52](start_span)[span_52](end_span).
 
-`TABLES` table mein poore database ke tamam tables ki maloomat hoti hai[span_53](start_span)[span_53](end_span). Is table mein multiple columns hotay hain, lekin hamari dilchaspi `TABLE_SCHEMA` aur `TABLE_NAME` columns mein hai[span_54](start_span)[span_54](end_span). `TABLE_NAME` column mein table names hotay hain, jabke `TABLE_SCHEMA` column us database ki taraf ishara karta hai jis se har table talluq rakhta hai[span_55](start_span)[span_55](end_span). Yeh kaam bilkul waise hi kiya ja sakta hai jaise humne database names maloom kiye thay[span_56](start_span)[span_56](end_span). Misaal ke taur par, `dev` database ke andar tables maloom karne ke liye hum yeh payload istemal kar saktay hain:
+`TABLES` table mein poore database ke tamam tables ki maloomat hoti hai. Is table mein multiple columns hotay hain, lekin hamari dilchaspi `TABLE_SCHEMA` aur `TABLE_NAME` columns mein hai. `TABLE_NAME` column mein table names hotay hain, jabke `TABLE_SCHEMA` column us database ki taraf ishara karta hai jis se har table talluq rakhta hai. Yeh kaam bilkul waise hi kiya ja sakta hai jaise humne database names maloom kiye thay. Misaal ke taur par, `dev` database ke andar tables maloom karne ke liye hum yeh payload istemal kar saktay hain:
 
-```sql
 cn' UNION select 1,TABLE_NAME,TABLE_SCHEMA,4 from INFORMATION_SCHEMA.TABLES where table_schema='dev'-- -
-```[span_57](start_span)[span_57](end_span)
+
 
 **Note:** Dekho humne `2` aur `3` numbers ko `TABLE_NAME` aur `TABLE_SCHEMA` se badal diya taake aik hi query mein dono columns ka output mil jaye[span_58](start_span)[span_58](end_span). Saath hi humne `where table_schema='dev'` condition is liye lagayi taake sirf `'dev'` database ke tables aayein, warna tamam databases ke tables aa jaate jo bohat zyada ho saktay hain[span_59](start_span)[span_59](end_span).
 
-Hamain `dev` database mein chaar tables nazar aate hain: `credentials`, `framework`, `pages`, aur `posts`[span_60](start_span)[span_60](end_span)[span_61](start_span)[span_61](end_span). Misaal ke taur par, `credentials` table mein sensitive maloomat ho sakti hain[span_62](start_span)[span_62](end_span)[span_63](start_span)[span_63](end_span).
+Hamain `dev` database mein chaar tables nazar aate hain: `credentials`, `framework`, `pages`, aur `posts`. Misaal ke taur par, `credentials` table mein sensitive maloomat ho sakti hain.
 
 ---
 
@@ -88,9 +83,7 @@ Hamain `dev` database mein chaar tables nazar aate hain: `credentials`, `framewo
 
 `credentials` table ka data dump karne ke liye, hamain pehle us table ke column names maloom karne honge, jo `INFORMATION_SCHEMA` database mein `COLUMNS` table mein milte hain[span_64](start_span)[span_64](end_span). `COLUMNS` table mein tamam databases mein mojood tamam columns ki maloomat hoti hai[span_65](start_span)[span_65](end_span). Is se hamain kisi table ko query karne ke liye column names mil jaate hain[span_66](start_span)[span_66](end_span). Is ke liye `COLUMN_NAME`, `TABLE_NAME`, aur `TABLE_SCHEMA` columns istemal kiye ja saktay hain[span_67](start_span)[span_67](end_span). Pehle ki tarah, `credentials` table mein column names maloom karne ke liye yeh payload try karte hain:
 
-```sql
 cn' UNION select 1,COLUMN_NAME,TABLE_NAME,TABLE_SCHEMA from INFORMATION_SCHEMA.COLUMNS where table_name='credentials'-- -
-```[span_68](start_span)[span_68](end_span)
 
 Is table ke do columns hain jin ke naam `username` aur `password` hain[span_69](start_span)[span_69](end_span). Hum is maloomat ko istemal karke table se data dump kar saktay hain[span_70](start_span)[span_70](end_span).
 
@@ -100,15 +93,11 @@ Is table ke do columns hain jin ke naam `username` aur `password` hain[span_69](
 
 Ab jabke hamare paas tamam maloomat hain, hum apni `UNION` query bana saktay hain taake `dev` database mein mojood `credentials` table ke `username` aur `password` columns ka data dump ho[span_71](start_span)[span_71](end_span). Hum columns `2` aur `3` ki jagah `username` aur `password` rakh saktay hain:
 
-```sql
 cn' UNION select 1, username, password, 4 from dev.credentials-- -
-```[span_72](start_span)[span_72](end_span)
 
 **Remember:** `dev` database ke andar `credentials` ko refer karne ke liye dot operator bhoolna mat, kyunkay hum pehle bataye gaye mutabiq `ilfreight` database mein chal rahe hain[span_73](start_span)[span_73](end_span).
 
-Hum `credentials` table ki tamam entries hasil karne mein kamyaab ho gaye, jin mein sensitive maloomat jaisay password hashes aur aik API key shamil hain[span_74](start_span)[span_74](end_span).
-
-```
+Hum `credentials` table ki tamam entries hasil karne mein kamyaab ho gaye, jin mein sensitive maloomat jaisay password hashes aur aik API key shamil hain
 
 ### Q
 
