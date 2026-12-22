@@ -94,3 +94,12 @@ Haan, bilkul — **kisi bhi web app ko root (ya full admin/DBA) nahi hona chahiy
 ### 3. root Kab Use Hota Hai?
  * Sirf **server administration / maintenance** ke waqt (jaise terminal se mysql -u root -p chala kar naya user banana, permissions dena, ya backups lena) — **web application ke config.php mein nahi**.
 Bas yeh 1-line rule pakka rakho: **Admin ka kaam root se, app ka kaam least-privilege DB user se.**
+
+---
+
+root User Account Kahan Hota Hai? (Teeno Jagah Ka Seedha Farq)
+​root koi "website account" nahi hota — yeh system/service level ka superuser naam hai, aur alag-alag jagah is ka matlab alag ho sakta hai:
+​Web Server / OS (Linux root): Yeh poore operating system ka admin hai (files, services, ports, users). Website ke login page par is se login nahi hota.
+​Database (MySQL/MariaDB root): Yeh database engine (DBMS) ka admin account hai (saare databases, tables, aur FILE jaisi privileges). Web app ko is se connect nahi karna chahiye.
+​Website / App (admin / users table): Yeh application ke andar ka account hota hai (role/permissions app khud manage karti hai).
+​Short rule: OS root, DB root, aur Website admin — teeno alag layers hain.
