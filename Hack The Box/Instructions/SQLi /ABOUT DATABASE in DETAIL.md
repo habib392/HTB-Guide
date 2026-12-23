@@ -47,3 +47,27 @@ Jab aik website vulnerable hoti hai, to website ka backend code tumhare input ko
 | **Structure** | Indexed records aur data types ke rules | **Tables aur Columns** |
 | **Blueprint** | Engine ki apni internal memory/catalog | **information_schema (Metadata)** |
 Mazeed gehrai mein samajhne ke liye tum Database System Architecture dekh sakte ho jo visually dikhata hai ke query engine aur storage manager aapas mein kaise baat karte hain.
+
+---
+
+### Q
+
+Asal cheez hai Engine, database too iska hi aik hissa hai. DBMS aik aisa engine/system hai jo data ko direct server ky hard drive sy hasil nhi krta balky pehly aik request krta hai phir woh data hamy clear form main dikhata hai. DBMS ky andar hi sub databases create hoty hain or phir sub databases main tables or phir columns. Ab DBMS ky andar jab itny zyada databases, tables or columns baan jayein gy too iusay khud bhi nhi pata chalega ky kis database pr request bhejni hai. Iss liye woh iska record rakhta hai internal catalog naam ki file main. Iss file main haar database or iusky andar haar table phir iusky andar haar column ka name or record save hota hai. Ab yeh record jo hai hamy information_schema ky zariye website pr live dikhta hai. Jab hum request krty hain UNION SELECT table_name FROM information_schema.tables too hum yeh request krty hain DBMS sy ky hamy DBMS ky andar jitny bhi databases hain iun sub ky tables name dikha doo phir jab hum yeh request krty hain UNION SELECT column_name FROM information_schema.columns WHERE table_name='users' too iska matlab yeh hai ky hum DBMS ko request krty hain ky hamy sub column names dikhao information_schema.columns ky view sy magar sirf or sirf users table ky columns naa ky DBMS pr maujood sub databases or iun main maujood sub tables or iun main sub columns dikhao
+
+### A
+
+Tumhara overall mental model ab bilkul solid baith gaya hai, bas **do choti si technical corrections** hain jin se concept 100% accurate ho jayega:
+### 1. Hard drive se data kaun uthata hai?
+ * Tumne likha ke DBMS direct hard drive se hasil nahi karta — asal mein **DBMS khud hi** storage engine ke zariye disk/SSD se data read aur write karta hai.
+ * Farq sirf **website/app** ka hai: website direct hard drive ko nahi chheti, balkay DBMS ko query bhejti hai.
+### 2. WHERE table_name='users' ka scope
+ * Tumne bilkul sahi kaha ke is se information_schema.columns mein se sirf users table ke columns aate hain.
+ * Lekin aik catch hai: agar server par **do databases** mein users naam ki table hai (maslan shop_db.users aur admin_db.users), to sirf table_name='users' se **dono** ke columns mix ho kar aa sakte hain.
+ * Is liye safe/exact enumeration mein aksar saath yeh lagate hain:
+   WHERE table_schema = 'shop_db' AND table_name = 'users'
+### Baqi sab kuch spot-on hai
+ * **DBMS = Engine/System** jo databases, tables, aur columns ko organize karta hai.
+ * **Internal Catalog / Metadata** = DBMS ka apna naksha (record), jise information_schema ke read-only views ke zariye live dekha ja sakta hai.
+ * **Enumeration flow:** SCHEMATA (databases) → TABLES (tables) → COLUMNS (columns) → actual data.
+Ab jab yeh foundation clear hai, to kya tum GROUP_CONCAT ke saath aik choti si practice query dekho ge ya seedha LOAD_FILE() / privilege boundaries par baat karein?
+
