@@ -29,3 +29,9 @@ Yeh **Section 12 / 13: Value Fuzzing** hai. Pichlay section mein hum ne id jaisa
 ### Windows CMD Note (Tumharay Setup Ke Mutabiq)
  * Agar Windows CMD mein ho to ids.txt bananay ke liye PowerShell mein 1..1000 | Out-File -Encoding ascii ids.txt chala saktay ho, aur ffuf mein -H "Host: admin.academy.htb" + actual live IP:PORT rakhna taake quote/host issue na aaye.
 
+### Full Method From Windows CMD
+
+cd /d C:\wordlists **(Select Directory)**
+
+(for /L %i in (1,1,1000) do @echo %i) > ids.txt
+
