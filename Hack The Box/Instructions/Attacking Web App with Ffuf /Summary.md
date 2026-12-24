@@ -5,12 +5,15 @@
 #### Recursive scanning sy bhot saari directories find hoo skti hain yani aik ky andar dosri waghaira
 #### Sub-domain Fuzzing hoo skti hai
 #### VHost Fuzzing bhi hoti hai joky subdomain fuzzing ka hi aik part hain yani iss main Host header use hota hai
-#### 
-####
-####
-####
-####
-####
-####
-####
-####
+#### Parameter Fuzzing hoo skti hai jis main parameters find kiye jaty hain ?value=2 waghaira
+#### GET aur POST dono methods ky sath Parameter Fuzzing hoo skti hai
+#### Phir Parameter ky andar ki value bhi Fuzz hoo skti hai
+
+#### Kuch domains or subdomains browser main nhi khulti ya 301 redirect aata hai inn ko ip address ky sath link kr ky PORT ky zariye khola jata hai
+Iss method main C:\Windows\System32\drivers\etc\hosts file ko run as administrator main notepad main khol kr jo current ip address chal rha hota hai woh likh kr iusky sath domain name likh diya jata hai jo pehly khul nhi rha hota or phir save kr diya jata hai 
+iss tarah
+**152.23.15.16 academy.htb**
+iss ky baad iss domain ko iss ip address ki port ky sath browser ky url main khola jata hai 
+iss tarah 
+**http://academy.htb:53522** or phir yeh issue solve hoo jata hai or page khul jata hai or subdomains ky sath bhi aisa hi hota hai
+real websites main shahid sath port na likhna pary kiunky wahan by default 80 ya 443 PORT hi use hota hai 
