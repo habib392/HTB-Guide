@@ -5,7 +5,7 @@
 #### Recursive scanning sy bhot saari directories find hoo skti hain yani aik ky andar dosri waghaira
 #### Sub-domain Fuzzing hoo skti hai
 #### VHost Fuzzing bhi hoti hai joky subdomain fuzzing ka hi aik part hain yani iss main Host header use hota hai
-#### Parameter Fuzzing hoo skti hai jis main parameters find kiye jaty hain ?value=2 waghaira
+#### Parameter Fuzzing hoo skti hai jis main parameters find kiye jaty hain -d "FUZZ=key" waghaira
 #### GET aur POST dono methods ky sath Parameter Fuzzing hoo skti hai
 #### Phir Parameter ky andar ki value bhi Fuzz hoo skti hai
 
