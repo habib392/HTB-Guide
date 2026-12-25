@@ -53,6 +53,8 @@ real websites main shahid sath port na likhna pary kiunky wahan by default 80 ya
 
 7. Parameter Fuzzing hoo skti hai jis main parameters find kiye jaty hain -d "FUZZ=key" waghaira
 
+Humy aik page milta hai fuzzing ky zariye magar jab hum ius pr jaty hain too **"You don't have access to read the flag!"** likha aata hai
+
 8. GET aur POST dono methods ky sath Parameter Fuzzing hoo skti hai
 
 9. Phir Parameter ky andar ki value bhi Fuzz hoo skti hai
