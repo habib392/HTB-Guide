@@ -1,7 +1,13 @@
 ## FFUF Tool sy kya kuch hoo skta hao?
 
 #### Directory find hoo skti hai
+
 #### Extension find hoo skti hai
+**ffuf -w "C:wordlists/web-extensions.txt:FUZZ" -u http://SERVER_IP:PORT/blog/indexFUZZ**
+
+#### Page Fuzzing 
+**ffuf -w 
+
 #### Recursive scanning sy bhot saari directories find hoo skti hain yani aik ky andar dosri waghaira
 #### Sub-domain Fuzzing hoo skti hai
 #### VHost Fuzzing bhi hoti hai joky subdomain fuzzing ka hi aik part hain yani iss main Host header use hota hai
