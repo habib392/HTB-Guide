@@ -1,6 +1,7 @@
 ## FFUF Tool sy kya kuch hoo skta hao?
 
 1. Directory find hoo skti hai:
+
 **ffuf -w "C:\wordlists\directory-list-2.3-small.txt:FUZZ" -u "http://SERVER_IP:PORT/FUZZ"**
 
 ---
@@ -10,9 +11,11 @@
 ### First Method 
 
 2. Extension find hoo skti hai:
+
 **ffuf -w "C:\wordlists\web-extensions.txt:FUZZ" -u "http://SERVER_IP:PORT/blog/indexFUZZ"**
 
 3. Page Fuzzing:
+
 **ffuf -w "C:wordlists\directory-list-2.3-small.txt:FUZZ" -u "http://SERVER_IP:PORT/blog/FUZZ.php"**
 
 ---
