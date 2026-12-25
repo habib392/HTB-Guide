@@ -3,9 +3,9 @@
 1. Directory find hoo skti hai:
 **ffuf -w "C:\wordlists\directory-list-2.3-small.txt:FUZZ" -u "http://SERVER_IP:PORT/FUZZ"**
 
-#### Directory find krny ky 2 methods hain pehla directory with extension aur dosra Recursive scanning 
-
 ---
+
+#### Directory find krny ky 2 methods hain pehla directory with extension aur dosra Recursive scanning 
 
 ### First Method 
 
