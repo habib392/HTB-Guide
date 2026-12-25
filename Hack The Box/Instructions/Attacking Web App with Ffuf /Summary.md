@@ -37,6 +37,19 @@
 6. VHost Fuzzing bhi hoti hai
 Sub-domain fuzzing sirf public DNS records check karti hai, is liye private ya internal names wahan nahi milte.
 
+**ffuf -w "C:\subdomains\subdomains-top1million-5000.txt:FUZZ" -u http://academy.htb:PORT/ -H "Host: FUZZ.academy.htb" -fs 900**
+
+Iss command main Host Header bhi lagaya jata hai joky bhot zaroori hai.
+
+Iss method main C:\Windows\System32\drivers\etc\hosts file ko run as administrator main notepad main khol kr jo current ip address chal rha hota hai woh likh kr iusky sath domain name likh diya jata hai jo pehly khul nhi rha hota or phir save kr diya jata hai 
+iss tarah
+**152.23.15.16 academy.htb**
+iss ky baad iss domain ko iss ip address ki port ky sath browser ky url main khola jata hai 
+iss tarah 
+**http://academy.htb:53522** or phir yeh issue solve hoo jata hai or page khul jata hai or subdomains ky sath bhi aisa hi hota hai
+real websites main shahid sath port na likhna pary kiunky wahan by default 80 ya 443 PORT hi use hota hai 
+
+---
 
 7. Parameter Fuzzing hoo skti hai jis main parameters find kiye jaty hain -d "FUZZ=key" waghaira
 
@@ -46,10 +59,3 @@ Sub-domain fuzzing sirf public DNS records check karti hai, is liye private ya i
 
 10. Kuch domains or subdomains browser main nhi khulti ya 301 redirect aata hai inn ko ip address ky sath link kr ky PORT ky zariye khola jata hai
 
-Iss method main C:\Windows\System32\drivers\etc\hosts file ko run as administrator main notepad main khol kr jo current ip address chal rha hota hai woh likh kr iusky sath domain name likh diya jata hai jo pehly khul nhi rha hota or phir save kr diya jata hai 
-iss tarah
-**152.23.15.16 academy.htb**
-iss ky baad iss domain ko iss ip address ki port ky sath browser ky url main khola jata hai 
-iss tarah 
-**http://academy.htb:53522** or phir yeh issue solve hoo jata hai or page khul jata hai or subdomains ky sath bhi aisa hi hota hai
-real websites main shahid sath port na likhna pary kiunky wahan by default 80 ya 443 PORT hi use hota hai 
