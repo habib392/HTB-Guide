@@ -6,7 +6,7 @@
 
 ---
 
-#### Directory find krny ky 2 methods hain pehla directory with extension aur dosra Recursive scanning 
+#### Pages find krny ky 2 methods hain pehla page with extension aur dosra Recursive scanning 
 
 ### First Method 
 
@@ -22,7 +22,7 @@
 
 ### Second Method
 
-4. Recursive scanning sy bhot saari directories find hoo skti hain yani aik ky andar dosri waghaira:
+4. Recursive scanning sy bhot kuch find hoo skta hain yani aik directory ky andar page or phir iusky andar extension waghaira sub kuch:
 
 **ffuf -w C:\wordlists\directory-list-2.3-small.txt:FUZZ -u http://SERVER_IP:PORT/FUZZ -recursion -recursion-depth 1 -e .php -v**
 
