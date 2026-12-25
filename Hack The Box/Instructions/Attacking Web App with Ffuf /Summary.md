@@ -16,7 +16,7 @@
 
 3. Page Fuzzing:
 
-**ffuf -w "C:wordlists\directory-list-2.3-small.txt:FUZZ" -u "http://SERVER_IP:PORT/blog/FUZZ.php"**
+**ffuf -w "C:\wordlists\directory-list-2.3-small.txt:FUZZ" -u "http://SERVER_IP:PORT/blog/FUZZ.php"**
 
 ---
 
@@ -67,7 +67,7 @@ Jab hamy GET method sy parameter milta hai too hum isay browser main kholty hain
 
 9. Phir Parameter ky andar ki value bhi Fuzz hoo skti hai
 
-**ffuf -w "C:\ids.txt:FUZZ"\ -u "http://admin.academy.htb:PORT/admin/admin.php" -X POST -d "id=FUZZ" -H "Content-Type: application/x-www-form-urlencoded"**
+**ffuf -w "C:\ids.txt:FUZZ" -u "http://admin.academy.htb:PORT/admin/admin.php" -X POST -d "id=FUZZ" -H "Content-Type: application/x-www-form-urlencoded"**
 
 10. Kuch domains or subdomains browser main nhi khulti ya 301 redirect aata hai inn ko ip address ky sath link kr ky PORT ky zariye khola jata hai
 
