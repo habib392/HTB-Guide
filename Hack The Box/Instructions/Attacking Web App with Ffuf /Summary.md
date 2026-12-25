@@ -3,13 +3,27 @@
 1. Directory find hoo skti hai:
 **ffuf -w "C:\wordlists\directory-list-2.3-small.txt:FUZZ" -u "http://SERVER_IP:PORT/FUZZ"**
 
+#### Directory find krny ky 2 methods hain pehla directory with extension aur dosra Recursive scanning 
+
+---
+
+### First Method 
+
 2. Extension find hoo skti hai:
 **ffuf -w "C:\wordlists\web-extensions.txt:FUZZ" -u "http://SERVER_IP:PORT/blog/indexFUZZ"**
 
 3. Page Fuzzing:
 **ffuf -w "C:wordlists\directory-list-2.3-small.txt:FUZZ" -u "http://SERVER_IP:PORT/blog/FUZZ.php"**
 
-4. Recursive scanning sy bhot saari directories find hoo skti hain yani aik ky andar dosri waghaira
+---
+
+### Second Method
+
+4. Recursive scanning sy bhot saari directories find hoo skti hain yani aik ky andar dosri waghaira:
+
+**ffuf -w C:\wordlists\directory-list-2.3-small.txt:FUZZ -u http://SERVER_IP:PORT/FUZZ -recursion -recursion-depth 1 -e .php -v**
+
+---
 
 5. Sub-domain Fuzzing hoo skti hai
 
