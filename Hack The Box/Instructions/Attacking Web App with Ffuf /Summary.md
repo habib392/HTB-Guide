@@ -30,7 +30,7 @@
 
 5. Sub-domain Fuzzing hoo skti hai
 
-**ffuf -w "C:\subdomains\subdomains-top1million-5000.txt:FUZZ" -u **https://FUZZ.inlanefreight.com**
+**ffuf -w "C:\subdomains\subdomains-top1million-5000.txt:FUZZ" -u "https://FUZZ.inlanefreight.com"**
 
 ---
 
@@ -54,6 +54,12 @@ real websites main shahid sath port na likhna pary kiunky wahan by default 80 ya
 7. Parameter Fuzzing hoo skti hai jis main parameters find kiye jaty hain -d "FUZZ=key" waghaira
 
 Humy aik page milta hai fuzzing ky zariye magar jab hum ius pr jaty hain too **"You don't have access to read the flag!"** likha aata hai
+
+ffuf -w "C:\wordlists\burp-parameter-names.txt:FUZZ" -u "http://admin.academy.htb:PORT/admin/admin.php?FUZZ=key"
+
+
+
+---
 
 8. GET aur POST dono methods ky sath Parameter Fuzzing hoo skti hai
 
