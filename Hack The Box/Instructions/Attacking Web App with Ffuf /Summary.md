@@ -57,11 +57,13 @@ Humy aik page milta hai fuzzing ky zariye magar jab hum ius pr jaty hain too **"
 
 ffuf -w "C:\wordlists\burp-parameter-names.txt:FUZZ" -u "http://admin.academy.htb:PORT/admin/admin.php?FUZZ=key"
 
-
-
 ---
 
 8. GET aur POST dono methods ky sath Parameter Fuzzing hoo skti hai
+
+Jab hamy GET method sy parameter milta hai too hum isay browser main kholty hain too error aata hai "This method is deprecated." yani ab yeh method purana hoo chuka iss liye phir wahan POST method use hota hai
+
+**
 
 9. Phir Parameter ky andar ki value bhi Fuzz hoo skti hai
 
