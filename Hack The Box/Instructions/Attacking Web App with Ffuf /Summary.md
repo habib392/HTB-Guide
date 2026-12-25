@@ -30,6 +30,8 @@
 
 5. Sub-domain Fuzzing hoo skti hai
 
+**ffuf -w "C:\subdomains\subdomains-top1million-5000.txt:FUZZ" -u **https://FUZZ.inlanefreight.com**
+
 6. VHost Fuzzing bhi hoti hai joky subdomain fuzzing ka hi aik part hain yani iss main Host header use hota hai
 
 7. Parameter Fuzzing hoo skti hai jis main parameters find kiye jaty hain -d "FUZZ=key" waghaira
