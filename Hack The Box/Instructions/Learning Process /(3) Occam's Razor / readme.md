@@ -39,3 +39,9 @@ Jab kisi maslay ki kayi wajoohaat ho sakti hon, to sab se simple aur seedhi waja
  4. **Sirf Flag Nahi, Raasta Notes Mein Rakho**
    * **Kya karna hai:** Lab solve hone ke baad yeh likho ke tum wahan tak kaise pohanchay.
    * **Practical:** Apne Markdown/Keep note mein 3 lines likho: *Observation*, *Hypothesis (simple reason)*, *Proof/Fix*.
+
+---
+
+## Summary 
+
+Yani pehly problem ko root sy samjo phir baad main practical try karo
