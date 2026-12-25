@@ -2,7 +2,7 @@
 
 #### Directory find hoo skti hai
 
-#### Extension find hoo skti hai
+3. Extension find hoo skti hai
 **ffuf -w "C:wordlists/web-extensions.txt:FUZZ" -u http://SERVER_IP:PORT/blog/indexFUZZ**
 
 #### Page Fuzzing 
